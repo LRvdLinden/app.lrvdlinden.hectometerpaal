@@ -34,23 +34,32 @@ final class Push {
         fout = nil; bezig = true; defer { bezig = false }
         let c = UNUserNotificationCenter.current(), s = await c.notificationSettings().authorizationStatus
         let mag = s == .notDetermined ? (try? await c.requestAuthorization(options: [.alert, .sound, .badge, .carPlay])) == true : s != .denied
-        geweigerd = !mag
+        geweigerd = !mag; Winkel.d.set(!mag, forKey: "push.wil"); Winkel.d.removeObject(forKey: "push.afmelden")
         guard mag else { aan = false; return }
         aan = true; UIApplication.shared.registerForRemoteNotifications()
         if !token.isEmpty { await stuur() }
     }
     func zetUit() async {
-        aan = false; fout = nil
-        if let i = Winkel.d.string(forKey: "push.id"), let g = Sleutelbos.lees("push.geheim") { _ = try? await Net.stuur("api/app/weg", ["id": i, "geheim": g]) }
+        aan = false; fout = nil; wacht?.cancel(); Winkel.d.set(false, forKey: "push.wil"); Winkel.d.set(true, forKey: "push.afmelden")
+        await meldAf()
         UIApplication.shared.unregisterForRemoteNotifications(); token = ""; Winkel.d.removeObject(forKey: "push.token")
+    }
+    /// Zonder internet lukt afmelden niet. Dan proberen we het opnieuw bij de volgende keer openen, zodat je wegen echt gewist worden.
+    private func meldAf() async {
+        guard !aan, Winkel.d.bool(forKey: "push.afmelden") else { return }
+        if let i = Winkel.d.string(forKey: "push.id"), let g = Sleutelbos.lees("push.geheim"), (try? await Net.stuur("api/app/weg", ["id": i, "geheim": g])) == nil { return }
+        Winkel.d.removeObject(forKey: "push.afmelden")
     }
     /// Bij het openen: kloppen de toestemming en het token nog?
     func bijwerken() async {
         let s = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         geweigerd = s == .denied
+        await meldAf()
+        // wie meldingen wilde maar ze eerst moest toestaan in Instellingen, hoeft hier niet nog eens te tikken
+        if !aan, !geweigerd, s != .notDetermined, Winkel.d.bool(forKey: "push.wil") { await zetAan(); return }
         guard aan, !geweigerd else { return }
         UIApplication.shared.registerForRemoteNotifications()
-        if Date.now.timeIntervalSince1970 - Winkel.d.double(forKey: "push.op") > 86_400 { await stuur() }
+        if Winkel.d.integer(forKey: "push.build") != Paalvinder.build || Date.now.timeIntervalSince1970 - Winkel.d.double(forKey: "push.op") > 86_400 { await stuur() }
     }
     func heeftToken(_ d: Data) { let t = d.map { String(format: "%02x", $0) }.joined(); guard t != token else { return }; token = t; Winkel.d.set(t, forKey: "push.token"); Task { await stuur() } }
     func geenToken(_ e: Error) { if aan, token.isEmpty { fout = "Aanmelden bij Apple lukt niet. Controleer je internet en probeer het opnieuw." } }
@@ -73,7 +82,7 @@ final class Push {
         do {
             _ = try await Net.stuur("api/app/toestel", toestel.merging(["pf": "ios", "token": token, "env": omgeving, "ipad": UIDevice.current.userInterfaceIdiom == .pad, "versie": Paalvinder.versie, "build": Paalvinder.build, "os": UIDevice.current.systemVersion,
                 "regels": Staat.shared.regels.map(\.server), "soorten": Array(soorten), "nieuws": nieuws]) { $1 })
-            Winkel.d.set(Date.now.timeIntervalSince1970, forKey: "push.op"); fout = nil
+            Winkel.d.set(Date.now.timeIntervalSince1970, forKey: "push.op"); Winkel.d.set(Paalvinder.build, forKey: "push.build"); fout = nil
         } catch {
             // na een teruggezette reservekopie kan het geheim ontbreken: dan een nieuw nummer
             if (error as? Net.Fout)?.tekst.contains("niet van jou") == true { Winkel.d.removeObject(forKey: "push.id"); await stuur(); return }

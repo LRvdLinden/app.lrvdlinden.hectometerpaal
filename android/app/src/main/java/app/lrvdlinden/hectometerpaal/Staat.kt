@@ -144,7 +144,9 @@ class Staat(private val a: PaalvinderApp) {
 
     // ---- meldingen: de server kent alleen de gekozen wegen, geen naam en geen plek
     private fun toestel(): JSONObject { if (t.getString("id", null) == null) t.edit().putString("id", UUID.randomUUID().toString()).putString("geheim", (UUID.randomUUID().toString() + UUID.randomUUID()).replace("-", "")).apply(); return JSONObject().put("id", t.getString("id", "")).put("geheim", t.getString("geheim", "")) }
-    fun zetPush(aan: Boolean) { push = aan; pushFout = null; p.edit().putBoolean("push", aan).apply(); if (aan) { gewijzigd(); Werk.plan(a) } else scope.launch { runCatching { Net.stuur("/api/app/weg", toestel()) }; t.edit().clear().apply() } }
+    fun zetPush(aan: Boolean) { push = aan; pushFout = null; p.edit().putBoolean("push", aan).apply(); if (aan) { t.edit().remove("weg").apply(); gewijzigd(); Werk.plan(a) } else { t.edit().putBoolean("weg", true).apply(); scope.launch { ruimOp() } } }
+    /** Wist je wegen op de server. Lukt dat niet, dan blijft het nummer staan en probeert de app het later opnieuw. */
+    suspend fun ruimOp() { if (push || !t.getBoolean("weg", false)) return; runCatching { Net.stuur("/api/app/weg", toestel()) }.onSuccess { if (!push) t.edit().clear().apply() } }
     private fun gewijzigd() { if (!push) return; wacht?.cancel(); wacht = scope.launch { delay(1000); meld() } }
     suspend fun meld() { if (!push) return
         runCatching { Net.stuur("/api/app/toestel", toestel().put("pf", "android").put("versie", BuildConfig.VERSION_NAME).put("build", BuildConfig.VERSION_CODE).put("os", "Android ${android.os.Build.VERSION.RELEASE}").put("regels", JSONArray(regels.map { it.json(true) })).put("soorten", JSONArray(soorten.toList())).put("nieuws", nieuws)) }
@@ -154,7 +156,7 @@ class Staat(private val a: PaalvinderApp) {
         val l = runCatching { Net.stuur("/api/app/berichten", toestel()).getJSONArray("lijst") }.getOrElse { if ((it as? Fout)?.message == "Toestel niet bekend") meld(); return }
         for (i in 0 until l.length()) l.getJSONObject(i).run { Seintje.toon(a, if (getString("titel").matches(Regex("^([A-Z]+\\d+:|\\d+ meldingen).*"))) "weg" else "nieuws", getInt("id"), getString("titel"), getString("tekst"), Uri.parse(getString("url"))) } }
     /** Eén keer per dag: actieve app tellen en kijken of er een nieuwe versie op de site staat. */
-    suspend fun onderhoud() { val nu = System.currentTimeMillis()
+    suspend fun onderhoud() { ruimOp(); val nu = System.currentTimeMillis()
         if (nu - p.getLong("geteld", 0) > 86_400_000) { val w = p.getString("wie", null) ?: UUID.randomUUID().toString().also { p.edit().putString("wie", it).apply() }
             runCatching { Net.stuur("/api/app/actief", JSONObject().put("wie", w).put("pf", "android").put("versie", BuildConfig.VERSION_NAME).put("build", BuildConfig.VERSION_CODE).put("os", android.os.Build.VERSION.RELEASE)) }.onSuccess { p.edit().putLong("geteld", nu).apply() } }
         if (nu - p.getLong("gekeken", 0) > 6 * 3_600_000) runCatching { JSONObject(Net.haal("/download/android.json?t=${nu / 600_000}")) }.onSuccess { j -> val code = j.optInt("versionCode"); val naam = j.optString("versionName")

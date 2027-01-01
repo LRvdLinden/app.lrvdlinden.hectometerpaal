@@ -60,6 +60,21 @@ hpActief(['wie' => $id(1), 'pf' => 'android', 'versie' => '1.0.0']); $s = hpAppS
 ok($s['toestellen'] === ['ios' => 1, 'android' => 2] && $s['actief']['maand'] === 1 && $s['wegen'][0][0] === 'A1', 'cijfers in het beheer');
 hpAfmelden($a); ok(!hpVraag('SELECT 1 FROM gestuurd WHERE toestel = ?', [$id(1)]) && fout(fn() => hpBerichten($a)) === 404, 'afmelden wist alles');
 ok(hpAanmelden(['id' => $id(5), 'regels' => []] + $a)['regels'] === 0 && hpNieuws(['titel' => 'T', 'tekst' => 'x'])['ontvangers'] === 3, 'aanmelden zonder wegen kan, voor nieuws');
+// pushketen
+$ios = ['id' => $id(6), 'pf' => 'ios', 'env' => 'production', 'token' => str_repeat('cd', 32), 'versie' => '1.0.0', 'build' => 2, 'regels' => []] + $a;
+$w = hpAanmelden($ios); $r6 = fn() => hpVraag('SELECT * FROM toestel WHERE id = ?', [$id(6)])[0];
+ok($w['push'] && $w['regels'] === 0 && $r6()['nieuws'] == 1 && $r6()['env'] === 'production' && $r6()['build'] == 2, 'iPhone zonder wegen aangemeld');
+ok(hpAanmelden(['regels' => [['soort' => 'weg', 'weg' => 'A50']], 'token' => str_repeat('ef', 32)] + $ios)['regels'] === 1 && $r6()['token'] === str_repeat('ef', 32), 'later een weg erbij en een nieuw token');
+ok(fout(fn() => hpProef($ios)) === 503, 'testmelding zegt eerlijk dat de server niet is ingesteld');
+hpDoe("UPDATE toestel SET aan = 0, token = '' WHERE id = ?", [$id(6)]); ok(fout(fn() => hpProef($ios)) === 409, 'testmelding zonder geldig token');
+hpAanmelden($ios); ok($r6()['aan'] == 1 && $r6()['token'] !== '', 'opnieuw aanmelden zet een afgekeurd toestel weer aan');
+ok(hpAfmelden($ios)['token'] === str_repeat('cd', 32) && hpAfmelden($ios)['token'] === '', 'afmelden geeft het token door en kan dubbel');
+ok(hpPushUitkomst(200, '') === 'ok' && hpPushUitkomst(400, 'BadDeviceToken') === 'weg' && hpPushUitkomst(410, 'Unregistered') === 'weg' && hpPushUitkomst(0, 'timeout') === 'later' && hpPushUitkomst(503, '') === 'later' && hpPushUitkomst(403, 'ExpiredProviderToken') === 'later' && hpPushUitkomst(403, 'InvalidProviderToken') === 'fout', 'antwoorden van Apple');
+ok(!isset(hpPushLading(['titel' => 'T', 'tekst' => 'x', 'url' => '', 'soort' => 'beheer'])['aps']['category']) && hpPushLading(['titel' => 'A1: x', 'tekst' => 'x', 'url' => '', 'soort' => 'verkeer'])['aps']['category'] === 'weg', 'alleen verkeer in de auto');
+$x = time(); hpDoe('DELETE FROM wachtrij'); foreach (['beheer', 'verkeer'] as $q) hpZetKlaar(hpRonde($q, $q, ''), [$id(5)], $q, 'x', ''); hpDoe('UPDATE wachtrij SET op = ?', [$x - 7 * 3600]); hpRuimWachtrij($x);
+ok(array_column(hpVraag('SELECT titel FROM wachtrij'), 'titel') === ['beheer'], 'verkeer verloopt na 6 uur, nieuws blijft staan'); hpRuimWachtrij($x + 8 * 86400); ok(!hpVraag('SELECT 1 FROM wachtrij'), 'nieuws verloopt na een week');
+hpAanmelden(['id' => $id(7), 'regels' => [['soort' => 'weg', 'weg' => 'A2']]] + $a); hpDoe('UPDATE toestel SET regels = replace(regels, \'"sinds":\' || sinds, \'"sinds":1\') WHERE id = ?', [$id(7)]);
+ok(hpKijk($nu + 90000, [$m('p1', 'A2', 100)]) === 0 && hpKijk($nu + 90060, [$m('p1', 'A2', 100), $m('p2', 'A2', 120)]) === 1, 'na een pauze geen stapel oude meldingen');
 for ($i = 10, $c = 0; $i < 50 && !$c; $i++) $c = fout(fn() => hpAanmelden(['id' => $id($i)] + $a));
 ok($c === 429, 'rem op aanmeldingen');
 // inlog met token

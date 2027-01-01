@@ -77,12 +77,13 @@ private fun android.content.Context.deel(p: Paal) = ga(Intent.createChooser(Inte
 @Composable fun Hoofd(s: Staat, h: Hier, palen: Palen, kaart: @Composable (Modifier) -> Unit = { KaartBeeld(s, h, palen, it) }) {
     val tabs = listOf(Triple("Nu", Icons.Filled.Signpost, 0), Triple("Kaart", Icons.Filled.Map, 1), Triple("Meldingen", Icons.Filled.Notifications, 2), Triple("Instellingen", Icons.Filled.Settings, 3))
     val tik = LocalHapticFeedback.current
+    val schaal = androidx.compose.ui.platform.LocalDensity.current.fontScale; val label = (minOf(13f * minOf(schaal, 1.1f), androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp * .036f) / schaal).sp   // vier namen naast elkaar, ook op een smal scherm met grote letters
     Box(Modifier.fillMaxSize().background(K.grond)) {
         if (!s.welkomKlaar) { Welkom(s, h, palen); return@Box }
         BackHandler(s.tab != 0) { s.tab = 0 }
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f)) { when (s.tab) { 0 -> NuScherm(s, h, palen); 1 -> KaartScherm(s, h, palen, kaart); 2 -> MeldingenScherm(s, palen); else -> InstellingenScherm(s, palen) } }
-            NavigationBar(containerColor = K.vlak) { tabs.forEach { (n, i, t) -> NavigationBarItem(s.tab == t, { s.tab = t; tik.performHapticFeedback(HapticFeedbackType.TextHandleMove) }, { Icon(i, null) }, label = { Text(n, fontSize = (13 / maxOf(1f, androidx.compose.ui.platform.LocalDensity.current.fontScale / 1.1f)).sp, maxLines = 1, softWrap = false, fontWeight = FontWeight.SemiBold) }) } }
+            NavigationBar(containerColor = K.vlak) { tabs.forEach { (n, i, t) -> NavigationBarItem(s.tab == t, { s.tab = t; tik.performHapticFeedback(HapticFeedbackType.TextHandleMove) }, { Icon(i, null) }, label = { Text(n, fontSize = label, maxLines = 1, softWrap = false, fontWeight = FontWeight.SemiBold) }) } }
         }
         if (s.toonRegels) { BackHandler { s.toonRegels = false }; MijnWegen(s, h, palen) }
         s.open?.let { p -> BackHandler { s.open = null }; PaalScherm(s, h, palen, p) }
@@ -96,13 +97,14 @@ private fun android.content.Context.deel(p: Paal) = ga(Intent.createChooser(Inte
 @Composable fun NuScherm(s: Staat, h: Hier, palen: Palen) { val c = LocalContext.current; val vraag = rememberLocatieVraag(s, h); val p = h.paal
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.fillMaxWidth().background(K.tint).statusBarsPadding().padding(start = 28.dp, end = 28.dp, top = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Bord(p?.bord, Modifier.widthIn(max = 400.dp).fillMaxWidth().then(if (p != null) Modifier.clip(RoundedCornerShape(26.dp)).clickable(onClickLabel = "Meer over deze paal") { s.open = p } else Modifier))
-            Row(horizontalArrangement = Arrangement.spacedBy(160.dp)) { repeat(2) { Box(Modifier.size(12.dp, 42.dp).background(if (K.donker) Color(0xFF6D7972) else Color(0xFFA7B1AB))) } } }
+            Bord(p?.bord, Modifier.widthIn(max = minOf(400, androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 6 / 10).dp).fillMaxWidth().then(if (p != null) Modifier.clip(RoundedCornerShape(26.dp)).clickable(onClickLabel = "Meer over deze paal") { s.open = p } else Modifier))
+            Row(horizontalArrangement = Arrangement.spacedBy(minOf(160, androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp / 4).dp)) { repeat(2) { Box(Modifier.size(12.dp, 42.dp).background(if (K.donker) Color(0xFF6D7972) else Color(0xFFA7B1AB))) } } }
         if (p != null) Lint(p, h.verkeer, palen) else Box(Modifier.fillMaxWidth().height(26.dp).background(Asfalt))
         Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(16.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
             if (p != null) {
                 Column(Modifier.padding(vertical = 4.dp).semantics(mergeDescendants = true) { }, horizontalAlignment = Alignment.CenterHorizontally) { Kop(p.plaats, maat = 27, midden = true); palen.richting(p).let { if (it.isNotEmpty()) Text(it, color = K.zacht) } }
-                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) { Knop("Deel mijn plek", Modifier.weight(1f), Icons.Filled.Share) { c.deel(p) }; Knop("Hulp", Modifier.width(126.dp), Icons.Filled.Call, Rood) { s.hulp = true } }
+                if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) { Knop("Deel mijn plek", Modifier.fillMaxWidth(), Icons.Filled.Share) { c.deel(p) }; Knop("Hulp", Modifier.fillMaxWidth(), Icons.Filled.Call, Rood) { s.hulp = true } }
+                else Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) { Knop("Deel mijn plek", Modifier.weight(1f), Icons.Filled.Share) { c.deel(p) }; Knop("Hulp", Modifier.width(126.dp), Icons.Filled.Call, Rood) { s.hulp = true } }
                 VerkeerKaart(p, h.verkeer, h.verkeerFout)
                 val l = h.verkeer?.straks(p.bord)
                 if (!l.isNullOrEmpty()) Vlak { Kop("Verderop op de ${p.bord.weg}", maat = 20); l.take(5).forEach { (m, a) -> HorizontalDivider(color = K.lijn); MeldingRij(m, a, false, Modifier.clickable { s.open = palen.zoek(m.bord) }) } }
@@ -114,7 +116,7 @@ private fun android.content.Context.deel(p: Paal) = ga(Intent.createChooser(Inte
                     Hier.Stand.GEWEIGERD -> { uitleg("Je locatie staat uit", "Zonder locatie weet Paalvinder niet bij welke paal je bent. Je kunt wel zoeken op de kaart."); Knop("Open instellingen", Modifier.fillMaxWidth()) { c.ga(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", c.packageName, null))) } }
                     Hier.Stand.UITGEZET -> { uitleg("Locatie staat uit op je telefoon", "Zet locatie aan om te zien bij welke paal je bent."); Knop("Locatie aanzetten", Modifier.fillMaxWidth()) { c.ga(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) } }
                     Hier.Stand.LOS -> { uitleg("Je bent niet bij een genummerde weg", "Zodra je op een A- of N-weg rijdt, springt het bord vanzelf op de juiste paal.")
-                        h.verder?.let { (q, m) -> Vlak(klik = { s.open = q }) { Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) { Bord(q.bord, Modifier.width(110.dp)); Column(Modifier.weight(1f)) { Text("Dichtstbijzijnde paal", fontWeight = FontWeight.Bold); Klein("Op ${afstand(m)}, ${q.plaats}") }; Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = K.zacht) } } } }
+                        h.verder?.let { (q, m) -> val groot = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f; Vlak(klik = { s.open = q }) { if (groot) Bord(q.bord, Modifier.width(150.dp)); Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) { if (!groot) Bord(q.bord, Modifier.width(110.dp)); Column(Modifier.weight(1f)) { Text("Dichtstbijzijnde paal", fontWeight = FontWeight.Bold); Klein("Op ${afstand(m)}, ${q.plaats}") }; Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = K.zacht) } } } }
                     Hier.Stand.UIT -> { uitleg("Waar ben je?", "Geef toestemming voor je locatie. Die blijft op je telefoon: alle palen zitten in de app."); Knop("Gebruik mijn locatie", Modifier.fillMaxWidth(), klik = vraag) }
                     else -> { uitleg("Je plek zoeken", "Buiten of bij een raam gaat dit sneller."); CircularProgressIndicator() }
                 }
