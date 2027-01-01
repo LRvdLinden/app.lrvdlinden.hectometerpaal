@@ -71,7 +71,7 @@ val K: Kleuren @Composable get() = LocalKleuren.current
     Box(m.clip(r).background(v).border(maxOf(1.5.dp, maat * .08f), Color.White, r).padding(start = maat * .36f, end = maat * .36f, top = maat * .28f, bottom = maat * .06f)) { Vast(weg, maat, t) } }
 
 /** Het hectometerbord, zoals het langs de weg staat. Schaalt met de breedte. */
-@Composable fun Bord(b: BordTekst?, m: Modifier = Modifier, getal: String? = null) = BoxWithConstraints(m.aspectRatio(1.72f).clearAndSetSemantics { contentDescription = b?.voluit ?: "Nog geen paal" }) {
+@Composable fun Bord(b: BordTekst?, m: Modifier = Modifier, getal: String? = null) = BoxWithConstraints(m.aspectRatio(1.6f).clearAndSetSemantics { contentDescription = b?.voluit ?: "Nog geen paal" }) {
     val w = maxWidth; val t = getal ?: b?.km ?: "–"; val r = RoundedCornerShape(w * .075f)
     val meet = rememberTextMeasurer()
     Column(Modifier.fillMaxSize().clip(r).background(Groen).padding(w * .022f).border(w * .014f, Color.White, RoundedCornerShape(w * .054f)).padding(start = w * .045f, end = w * .045f, top = w * .035f)) {
@@ -102,7 +102,7 @@ fun icoon(soort: String) = when (soort) { "ongeval" -> Icons.Filled.Warning; "fi
 @Composable fun MeldingRij(m: Melding, afstand: Int? = null, metWeg: Boolean = true, mod: Modifier = Modifier) = Row(mod.fillMaxWidth().semantics(mergeDescendants = true) { }, Arrangement.spacedBy(12.dp)) {
     if (metWeg) Box(Modifier.width(58.dp)) { Schild(m.weg, 17.dp) } else Icon(icoon(m.soort), null, Modifier.size(26.dp), m.kleur)
     Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Text(m.titel, Modifier.weight(1f, metWeg), fontWeight = FontWeight.Bold); if (metWeg) Icon(icoon(m.soort), null, Modifier.size(18.dp), m.kleur); if (afstand != null) { Text(if (afstand == 0) "Hier" else "${BordTekst.km(afstand)} km", fontWeight = FontWeight.SemiBold, fontSize = 15.sp) } }
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Text(m.titel, Modifier.weight(1f, !metWeg), fontWeight = FontWeight.Bold); if (metWeg) Icon(icoon(m.soort), null, Modifier.size(18.dp), m.kleur); if (afstand != null) { Text(if (afstand == 0) "Hier" else "${BordTekst.km(afstand)} km", fontWeight = FontWeight.SemiBold, fontSize = 15.sp) } }
         Klein(listOf(m.plek, m.ri).filter { it.isNotEmpty() }.joinToString(". ") + "."); if (m.tekst.isNotEmpty()) Klein(m.tekst); m.tijd?.let { Klein(it) } }
 }
 @Composable fun InfoRij(n: String, w: String) = Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { }, Arrangement.spacedBy(16.dp)) { Text(n, Modifier.weight(.8f), K.zacht); Text(w, Modifier.weight(1f), textAlign = TextAlign.End) }

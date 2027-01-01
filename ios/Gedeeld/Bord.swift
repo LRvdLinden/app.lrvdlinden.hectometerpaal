@@ -40,7 +40,7 @@ struct Bord: View {
             .overlay(RoundedRectangle(cornerRadius: r * 0.72, style: .continuous).strokeBorder(.white, lineWidth: b * 0.014).padding(b * 0.022))
             .background(Theme.groen, in: RoundedRectangle(cornerRadius: r, style: .continuous))
         }
-        .aspectRatio(1.72, contentMode: .fit)
+        .aspectRatio(1.6, contentMode: .fit)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(bord?.voluit ?? "Nog geen paal")
     }
