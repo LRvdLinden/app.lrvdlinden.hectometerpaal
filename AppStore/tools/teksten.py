@@ -104,7 +104,7 @@ Paalvinder is a free app for drivers in the Netherlands. Dutch roads have a smal
 
 HOW TO TEST
 No login is required.
-1. Open the app and go through four welcome screens with "Verder". On the last screen tap "Gebruik mijn locatie" (use my location) or "Nu niet" (not now).
+1. Open the app and go through the five welcome screens with "Verder". The fourth asks whether you want notifications ("Zet meldingen aan" or "Nu niet"). On the last screen tap "Gebruik mijn locatie" (use my location) or "Nu niet" (not now).
 2. The app needs a location on a Dutch numbered road. In the simulator or with a simulated location, use 52.18402, 6.00900. The tab "Nu" then shows A1 Re 86,5.
 3. Without that location: open the tab "Kaart" (map), type "A1 86,5" in the search field and tap the result. All details of that marker appear.
 4. On "Nu", tap "Hulp" (help) to see the text to read out and the call buttons. Please do not call 112 for testing; iOS asks for confirmation before any call.
@@ -112,7 +112,7 @@ No login is required.
 6. Apple Watch: open Paalvinder on the Watch to see the marker at your wrist.
 
 EXPECTED EMPTY STATES
-- Outside the Netherlands, or away from a numbered road, the sign has no number and the app says so. This is not an error.
+- Outside the Netherlands, or away from a numbered road, the sign shows a question mark and the app says so. This is not an error.
 - Live traffic needs an internet connection. The markers work offline.
 - At quiet times there may be few incidents.
 
@@ -121,7 +121,7 @@ Roads, markers and speed limits: open data of Rijkswaterstaat. Traffic: open dat
 
 PERMISSIONS
 - Location while using the app: to find the nearest marker. The lookup runs on the device and the location is not sent to our server. Without permission, search and map still work.
-- Notifications: only asked when the user follows a road or turns alerts on. Our server then stores a random number, the push token and the chosen roads.
+- Notifications: asked after the user taps "Zet meldingen aan" in the welcome screens or turns alerts on later. They are optional. Our server then stores a random number, the push token and the chosen roads.
 
 PURCHASES
 None. No ads.
@@ -136,7 +136,7 @@ Paalvinder is gratis en bedoeld voor automobilisten in Nederland. Langs Nederlan
 
 TESTEN
 Inloggen is niet nodig.
-1. Open de app en ga met "Verder" door de vier welkomstschermen. Tik op het laatste scherm op "Gebruik mijn locatie" of "Nu niet".
+1. Open de app en ga met "Verder" door de vijf welkomstschermen. Het vierde vraagt of je meldingen wilt. Tik op het laatste scherm op "Gebruik mijn locatie" of "Nu niet".
 2. De app heeft een plek op een genummerde Nederlandse weg nodig. Gebruik in de simulator 52.18402, 6.00900. Het tabblad Nu toont dan A1 Re 86,5.
 3. Zonder die plek: open Kaart, zoek op "A1 86,5" en tik op het resultaat.
 4. Tik op Nu op "Hulp" voor de tekst en de belknoppen. Bel 112 niet als test.
@@ -144,13 +144,13 @@ Inloggen is niet nodig.
 6. Apple Watch: open Paalvinder op de Watch.
 
 LEGE SCHERMEN
-Buiten Nederland of naast een genummerde weg staat er geen getal op het bord en zegt de app dat. Verkeer heeft internet nodig, de palen niet. Op rustige momenten zijn er weinig meldingen.
+Buiten Nederland of naast een genummerde weg staat er een vraagteken op het bord en zegt de app dat. Verkeer heeft internet nodig, de palen niet. Op rustige momenten zijn er weinig meldingen.
 
 BRONNEN
 Palen, wegen en snelheden: Rijkswaterstaat. Verkeer: NDW. Kaart: MapKit. De app staat los van de overheid.
 
 TOESTEMMINGEN
-Locatie tijdens gebruik: het zoeken gebeurt op het toestel. Meldingen: pas als iemand een weg volgt of ze aanzet. De server bewaart dan een willekeurig nummer, de pushcode en de gekozen wegen.
+Locatie tijdens gebruik: het zoeken gebeurt op het toestel. Meldingen: nadat iemand op "Zet meldingen aan" tikt of ze later aanzet. De server bewaart dan een willekeurig nummer, de pushcode en de gekozen wegen.
 
 AANKOPEN
 Geen. Geen reclame.'''

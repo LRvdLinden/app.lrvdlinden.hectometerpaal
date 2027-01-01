@@ -1,4 +1,4 @@
-# App Store-pakket Paalvinder 1.0.0 (1)
+# App Store-pakket Paalvinder 1.0.0 (2)
 
 Zelfde opbouw als de pakketten van Laadvrij en Routevrij.
 

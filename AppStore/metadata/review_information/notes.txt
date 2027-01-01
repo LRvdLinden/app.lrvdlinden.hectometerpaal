@@ -3,7 +3,7 @@ Paalvinder is a free app for drivers in the Netherlands. Dutch roads have a smal
 
 HOW TO TEST
 No login is required.
-1. Open the app and go through four welcome screens with "Verder". On the last screen tap "Gebruik mijn locatie" (use my location) or "Nu niet" (not now).
+1. Open the app and go through the five welcome screens with "Verder". The fourth asks whether you want notifications ("Zet meldingen aan" or "Nu niet"). On the last screen tap "Gebruik mijn locatie" (use my location) or "Nu niet" (not now).
 2. The app needs a location on a Dutch numbered road. In the simulator or with a simulated location, use 52.18402, 6.00900. The tab "Nu" then shows A1 Re 86,5.
 3. Without that location: open the tab "Kaart" (map), type "A1 86,5" in the search field and tap the result. All details of that marker appear.
 4. On "Nu", tap "Hulp" (help) to see the text to read out and the call buttons. Please do not call 112 for testing; iOS asks for confirmation before any call.
@@ -11,7 +11,7 @@ No login is required.
 6. Apple Watch: open Paalvinder on the Watch to see the marker at your wrist.
 
 EXPECTED EMPTY STATES
-- Outside the Netherlands, or away from a numbered road, the sign has no number and the app says so. This is not an error.
+- Outside the Netherlands, or away from a numbered road, the sign shows a question mark and the app says so. This is not an error.
 - Live traffic needs an internet connection. The markers work offline.
 - At quiet times there may be few incidents.
 
@@ -20,7 +20,7 @@ Roads, markers and speed limits: open data of Rijkswaterstaat. Traffic: open dat
 
 PERMISSIONS
 - Location while using the app: to find the nearest marker. The lookup runs on the device and the location is not sent to our server. Without permission, search and map still work.
-- Notifications: only asked when the user follows a road or turns alerts on. Our server then stores a random number, the push token and the chosen roads.
+- Notifications: asked after the user taps "Zet meldingen aan" in the welcome screens or turns alerts on later. They are optional. Our server then stores a random number, the push token and the chosen roads.
 
 PURCHASES
 None. No ads.
