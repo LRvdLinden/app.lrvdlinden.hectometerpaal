@@ -95,7 +95,7 @@ function hpAanmelden(array $in): array {
 }
 function hpAfmelden(array $in): array {
     $t = hpToestel($in);
-    if ($t) foreach (['toestel' => 'id', 'gestuurd' => 'toestel', 'wachtrij' => 'toestel'] as $t => $k) hpDoe("DELETE FROM $t WHERE $k = ?", [strtolower($in['id'])]);
+    if ($t) foreach (['toestel' => 'id', 'gestuurd' => 'toestel', 'wachtrij' => 'toestel'] as $tabel => $k) hpDoe("DELETE FROM $tabel WHERE $k = ?", [strtolower($in['id'])]);
     return ['ok' => true, 'token' => ($t['pf'] ?? '') === 'ios' ? $t['token'] : ''];
 }
 /** Android haalt zijn berichten zelf op, zonder Google-diensten. */
