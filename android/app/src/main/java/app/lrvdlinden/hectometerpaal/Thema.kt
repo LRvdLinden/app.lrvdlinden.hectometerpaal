@@ -84,13 +84,13 @@ val K: Kleuren @Composable get() = LocalKleuren.current
 
 /** Het hectometerbord, zoals het langs de weg staat. Schaalt met de breedte. */
 @Composable fun Bord(b: BordTekst?, m: Modifier = Modifier, getal: String? = null) = BoxWithConstraints(m.aspectRatio(1.6f).clearAndSetSemantics { contentDescription = b?.voluit ?: "Nog geen paal" }) {
-    val w = maxWidth; val t = getal ?: b?.km ?: "–"; val r = RoundedCornerShape(w * .075f)
+    val w = maxWidth; val t = getal ?: b?.km ?: "?"; val r = RoundedCornerShape(w * .075f)
     val meet = rememberTextMeasurer()
     Column(Modifier.fillMaxSize().clip(r).background(Groen).padding(w * .022f).border(w * .014f, Color.White, RoundedCornerShape(w * .054f)).padding(start = w * .045f, end = w * .045f, top = w * .035f)) {
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(w * .04f), Alignment.CenterVertically) { Schild(b?.weg ?: "A1", w * .115f); if (!b?.kant.isNullOrEmpty()) Vast(b!!.kant, w * .135f, Color.White, Modifier.padding(top = w * .03f)); Spacer(Modifier.weight(1f)); if (!b?.letter.isNullOrEmpty()) Vast(b!!.letter, w * .135f, Color.White, Modifier.padding(top = w * .03f)) }
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(w * .04f), Alignment.CenterVertically) { if (b != null) Schild(b.weg, w * .115f); if (!b?.kant.isNullOrEmpty()) Vast(b!!.kant, w * .135f, Color.White, Modifier.padding(top = w * .03f)); Spacer(Modifier.weight(1f)); if (!b?.letter.isNullOrEmpty()) Vast(b!!.letter, w * .135f, Color.White, Modifier.padding(top = w * .03f)) }
     }
     Canvas(Modifier.fillMaxSize()) { val x = meet.measure(t, TextStyle(fontFamily = Overpass, fontWeight = FontWeight.Black, fontSize = (size.width * (if (t.length > 4) .3f else .35f)).toSp(), letterSpacing = (-size.width * .008f).toSp(), color = Color.White, fontFeatureSettings = "tnum"), softWrap = false, maxLines = 1)
-        drawText(x, topLeft = Offset((size.width - x.size.width) / 2, size.height * (if (b == null) .96f else .855f) - x.firstBaseline)) }
+        drawText(x, topLeft = Offset((size.width - x.size.width) / 2, size.height * (if (b == null) .72f else .855f) - x.firstBaseline)) }
 }
 @Composable fun SnelheidBord(v: Int, maat: Dp = 50.dp) = Box(Modifier.size(maat).clip(CircleShape).background(Color.White).border(maat * .12f, Rood, CircleShape).clearAndSetSemantics { contentDescription = "Maximaal $v kilometer per uur" }, Alignment.Center) { Vast("$v", maat * (if (v > 99) .36f else .44f), Inkt, Modifier.offset(y = maat * .05f)) }
 /** Eén rijstrook van een matrixbord. */

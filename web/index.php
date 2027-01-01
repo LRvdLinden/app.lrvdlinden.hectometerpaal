@@ -99,8 +99,9 @@ function hpApi(string $methode, string $pad): never {
             hpUit(['weg' => $n, 't' => $d['t'] ?? null, 'druk' => $d ? (object)($d['wegen'][$w[2]] ?? []) : null, 'borden' => $b ? (object)($b['wegen'][$n] ?? []) : null,
                 'meldingen' => array_values(array_filter($m, fn($x) => $x['weg'] === $n))], $nodig);
         case 'POST /api/app/toestel': $in = hpBody(); $d = hpAanmelden($in);
-            hpDaarna($d, function () use ($in) { if (($in['pf'] ?? '') === 'ios' && !empty($in['token'])) hpNaarStats('/apple/register', ['token' => $in['token'], 'platform' => ($in['ipad'] ?? false) ? 'ipados' : 'ios', 'env' => $in['env'] ?? '', 'version' => $in['versie'] ?? '', 'build' => $in['build'] ?? null, 'locale' => 'nl']); });
-        case 'POST /api/app/weg': hpAntwoord(hpAfmelden(hpBody()));
+            hpDaarna($d, function () use ($in) { if (($in['pf'] ?? '') === 'ios' && !empty($in['token'])) hpNaarStats('/apple/register', ['token' => $in['token'], 'platform' => ($in['ipad'] ?? false) ? 'ipados' : 'ios', 'env' => $in['env'] ?? '', 'version' => $in['versie'] ?? '', 'build' => $in['build'] ?? null, 'locale' => 'nl', 'enabled' => !empty($in['nieuws'])]); });
+        case 'POST /api/app/weg': $d = hpAfmelden(hpBody()); $tk = $d['token']; unset($d['token']);
+            hpDaarna($d, function () use ($tk) { if ($tk !== '') hpNaarStats('/apple/register', ['token' => $tk, 'platform' => 'ios', 'enabled' => false]); });
         case 'POST /api/app/berichten': hpAntwoord(hpBerichten(hpBody()));
         case 'POST /api/app/test': hpAntwoord(hpProef(hpBody()));
         case 'POST /api/app/actief': $in = hpBody(); $d = hpActief($in);

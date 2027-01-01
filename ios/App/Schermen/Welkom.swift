@@ -12,7 +12,7 @@
  */
 import SwiftUI
 
-/// Vier schermen uitleg, met dezelfde weg onderaan waar je in doorrijdt.
+/// Vijf schermen uitleg, met dezelfde weg onderaan waar je in doorrijdt.
 struct Welkom: View {
     let klaar: () -> Void
     @State private var nr = Self.begin
@@ -31,28 +31,32 @@ struct Welkom: View {
         VStack(spacing: 0) {
             TabView(selection: $nr) {
                 blad("Weet altijd waar je staat", "Langs elke A- en N-weg staat om de 100 meter een groen bordje. Paalvinder laat zien bij welk bordje je bent, ook zonder bereik.") { Bord(bord: BordTekst(weg: "A1", zijde: 1, hm: 865, letter: "")).frame(maxWidth: 300).shadow(color: .black.opacity(0.2), radius: 12, y: 8) }.tag(0)
-                blad("Zie wat er verderop is", "Files, ongevallen, matrixborden en dichte rijstroken op de weg waar je rijdt. Op je iPhone, je Watch en in CarPlay.") { verkeer }.tag(1)
-                blad("Een seintje voor jouw wegen", "Kies de wegen die je vaak rijdt. Je kunt later ook een vast traject met dagen en tijden instellen.") { keuze }.tag(2)
-                blad("Hulp nodig? Lees het voor", "Bij pech of een ongeval staat klaar wat je tegen 112 of Rijkswaterstaat zegt. Je locatie blijft op je iPhone.") { hulp }.tag(3)
+                blad("Zie wat er verderop is", "Files, ongevallen, matrixborden en dichte rijstroken op de weg waar je rijdt. Op je iPhone en je Apple Watch.") { verkeer }.tag(1)
+                blad("Welke wegen rijd je vaak?", "Kies ze hier. Je kunt later ook een vast traject met dagen en tijden instellen.") { keuze }.tag(2)
+                blad("Mogen we je een seintje geven?", wegen.isEmpty ? "Je hoort het als er een nieuwe versie of nieuws over Paalvinder is. Volg je later een weg, dan ook bij een ongeval, file of afsluiting." : "Je hoort het bij een ongeval, file of afsluiting op \(gekozen), en als er een nieuwe versie is.") { seintjes }.tag(3)
+                blad("Hulp nodig? Lees het voor", "Bij pech of een ongeval staat klaar wat je tegen 112 of Rijkswaterstaat zegt. Je locatie blijft op je iPhone.") { hulp }.tag(4)
             }.tabViewStyle(.page(indexDisplayMode: .never))
             weg
             VStack(spacing: 6) {
                 Button { verder() } label: { if bezig { ProgressView().tint(.white) } else { Text(knop) } }.buttonStyle(GroteKnop()).disabled(bezig)
-                Button(nr == 3 ? "Nu niet" : "Sla over") { if nr == 3 { klaar() } else { withAnimation { nr = 3 } } }.font(.body.weight(.semibold)).frame(minHeight: 44).foregroundStyle(Theme.accent)
+                Button(nr >= 3 ? "Nu niet" : "Sla over") { switch nr { case 3: withAnimation { nr = 4 }; case 4: klaar(); default: withAnimation { nr = 3 } } }.disabled(bezig).font(.body.weight(.semibold)).frame(minHeight: 44).foregroundStyle(Theme.accent)
             }.padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 6).frame(maxWidth: 520)
         }
-        .background(Theme.grond.ignoresSafeArea()).sensoryFeedback(.selection, trigger: nr)
+        .background(Theme.grond.ignoresSafeArea()).sensoryFeedback(.selection, trigger: nr).onDisappear { bewaar() }
     }
-    private var knop: LocalizedStringKey { nr == 2 && !wegen.isEmpty ? "Zet meldingen aan" : nr == 3 ? "Gebruik mijn locatie" : "Verder" }
+    private var knop: LocalizedStringKey { nr == 3 ? "Zet meldingen aan" : nr == 4 ? "Gebruik mijn locatie" : "Verder" }
+    private var gekozen: String { let l = wegen.sorted { $0.localizedStandardCompare($1) == .orderedAscending }; return l.count > 3 ? "jouw \(l.count) wegen" : l.count > 1 ? "de \(l.dropLast().joined(separator: ", ")) en \(l.last!)" : "de \(l.first ?? "")" }
     private func verder() {
         switch nr {
-        case 2 where !wegen.isEmpty:
+        case 3:
             bezig = true
-            Task { for w in wegen.sorted() where !Staat.shared.volgt(w) { Staat.shared.regels.append(Regel(weg: w)) }; await Push.shared.zetAan(); bezig = false; withAnimation { nr = 3 } }
-        case 3: Hier.shared.vraag(); klaar()
+            Task { bewaar(); await Push.shared.zetAan(); bezig = false; withAnimation { nr = 4 } }
+        case 4: Hier.shared.vraag(); klaar()
         default: withAnimation { nr += 1 }
         }
     }
+    /// De gekozen wegen blijven staan, ook als je nu geen meldingen wilt.
+    private func bewaar() { for w in wegen.sorted() where !Staat.shared.volgt(w) { Staat.shared.regels.append(Regel(weg: w)) } }
     private func blad(_ t: LocalizedStringKey, _ o: LocalizedStringKey, @ViewBuilder beeld: () -> some View) -> some View {
         let plaat = beeld()
         return GeometryReader { g in ScrollView { VStack(spacing: 22) {
@@ -63,8 +67,8 @@ struct Welkom: View {
     }
     /// De streepjes op de weg schuiven mee; het gele streepje is waar je bent.
     private var weg: some View {
-        ZStack { Theme.asfalt; HStack(spacing: 26) { ForEach(0..<4, id: \.self) { i in RoundedRectangle(cornerRadius: 2).fill(i == nr ? Theme.geel : .white.opacity(0.75)).frame(width: i == nr ? 54 : 34, height: 6) } }.animation(rustig ? nil : .snappy, value: nr) }.frame(height: 40)
-            .overlay(alignment: .top) { Rectangle().fill(.white).frame(height: 3) }.accessibilityElement().accessibilityLabel("Scherm \(nr + 1) van 4")
+        ZStack { Theme.asfalt; HStack(spacing: 22) { ForEach(0..<5, id: \.self) { i in RoundedRectangle(cornerRadius: 2).fill(i == nr ? Theme.geel : .white.opacity(0.75)).frame(width: i == nr ? 54 : 34, height: 6) } }.animation(rustig ? nil : .snappy, value: nr) }.frame(height: 40)
+            .overlay(alignment: .top) { Rectangle().fill(.white).frame(height: 3) }.accessibilityElement().accessibilityLabel("Scherm \(nr + 1) van 5")
     }
     private var verkeer: some View {
         VStack(spacing: 12) {
@@ -83,6 +87,19 @@ struct Welkom: View {
                 }.buttonStyle(.plain).accessibilityLabel(w).accessibilityAddTraits(aan ? .isSelected : [])
             }
         }.sensoryFeedback(.selection, trigger: wegen)
+    }
+    /// Zo zien de berichten eruit: een voorbeeld, geen echte melding.
+    private var seintjes: some View {
+        VStack(spacing: 10) {
+            ForEach(wegen.isEmpty ? [("Paalvinder", "Er staat een nieuwe versie klaar")] : [("\(wegen.sorted().first!): ongeval", "Rijstrook dicht, verderop op je weg"), ("Paalvinder", "Er staat een nieuwe versie klaar")], id: \.1) { t, o in
+                HStack(spacing: 12) {
+                    Image("AppIconDisplay").resizable().scaledToFit().frame(width: 42, height: 42).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    VStack(alignment: .leading, spacing: 2) { Text(t).font(.headline); Text(o).font(.subheadline).foregroundStyle(Theme.grijs) }
+                    Spacer(minLength: 0)
+                }.padding(14).background(Theme.vlak, in: RoundedRectangle(cornerRadius: 20, style: .continuous)).shadow(color: .black.opacity(0.08), radius: 10, y: 4)
+            }
+            Image(systemName: "bell.badge.fill").font(.system(size: 54)).foregroundStyle(Theme.rood, Theme.accent).padding(.top, 14)
+        }.frame(maxWidth: 400).accessibilityHidden(true)
     }
     private var hulp: some View {
         VStack(spacing: 12) {

@@ -26,7 +26,6 @@ struct NuScherm: View {
                 Group { if hier.paal != nil { bijWeg } else { nietBij } }.padding(16).frame(maxWidth: 760)
             }
         }
-        .background(alignment: .top) { Theme.accent.opacity(0.14).frame(height: 420).ignoresSafeArea() }
         .background(Theme.grond.ignoresSafeArea())
         .sensoryFeedback(.selection, trigger: hier.paal?.bord.weg)
     }
@@ -36,10 +35,12 @@ struct NuScherm: View {
         VStack(spacing: -3) {
             if let p = hier.paal {
                 Button { staat.open = p } label: { Bord(bord: p.bord).shadow(color: .black.opacity(0.18), radius: 10, y: 6) }.buttonStyle(.plain).accessibilityHint("Toont meer over deze paal")
-            } else { Bord(bord: nil).opacity(hier.stand == .zoekt ? 1 : 0.75).symbolEffect(.pulse, isActive: hier.stand == .zoekt) }
+            } else { Bord(bord: nil).shadow(color: .black.opacity(0.18), radius: 10, y: 6) }
             HStack(spacing: breed == .regular ? 190 : 150) { ForEach(0..<2, id: \.self) { _ in Rectangle().fill(Color(light: 0xA7B1AB, dark: 0x6D7972)).frame(width: 12, height: 44) } }.accessibilityHidden(true)
         }
         .frame(maxWidth: breed == .regular ? 460 : 340).padding(.horizontal, 24).padding(.top, 14).frame(maxWidth: .infinity)
+        // de lucht hangt aan de weg vast: hij stopt er precies boven en loopt bij het trekken mee omhoog
+        .background(alignment: .bottom) { Theme.accent.opacity(0.14).frame(height: 1600) }
     }
 
     @ViewBuilder private var bijWeg: some View {

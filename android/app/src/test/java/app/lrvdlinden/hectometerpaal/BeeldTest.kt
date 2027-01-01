@@ -49,12 +49,18 @@ class BeeldTest {
     @Test @Config(sdk = [34], qualifiers = "w400dp-h1400dp-xhdpi") fun regels() = beeld("regels") { it.toonRegels = true }
     @Test fun hulp() = beeld("hulp") { it.hulp = true }
     @Test @Config(sdk = [34], qualifiers = "w320dp-h600dp-xhdpi", fontScale = 1.5f) fun hulpKlein() = beeld("hulp-klein") { it.hulp = true }
-    private fun welkom(n: Int, naam: String = "welkom$n", w: String = "light") { r.setContent { PaalvinderThema(w) { Welkom(a.staat, a.hier, a.palen, n) } }; foto(naam) }
+    private fun welkom(n: Int, naam: String = "welkom$n", w: String = "light", wegen: Set<String> = emptySet()) { r.setContent { PaalvinderThema(w) { Welkom(a.staat, a.hier, a.palen, n, wegen) } }; foto(naam) }
     @Test fun welkom0() = welkom(0)
     @Test fun welkom1() = welkom(1)
     @Test fun welkom2() = welkom(2)
-    @Test fun welkom3() = welkom(3, w = "dark")
+    @Test fun welkom3() = welkom(3)
+    @Test fun welkom4() = welkom(4, w = "dark")
     @Test @Config(sdk = [34], qualifiers = "w320dp-h600dp-xhdpi", fontScale = 1.5f) fun welkomKlein() = welkom(1, "welkom-klein")
+    @Test fun welkomWegen() = welkom(3, "welkom-wegen", "dark", setOf("A50", "A1"))
+    @Test @Config(sdk = [34], qualifiers = "w320dp-h600dp-xhdpi", fontScale = 1.5f) fun welkomWegenKlein() = welkom(3, "welkom-wegen-klein", wegen = setOf("A50", "A1", "A12"))
+    @Test @Config(sdk = [34], qualifiers = "w900dp-h420dp-land-xhdpi") fun welkomLiggend() = welkom(3, "welkom-liggend")
+    @Test @Config(sdk = [34], qualifiers = "w320dp-h1000dp-xhdpi", fontScale = 1.5f) fun nietBijKlein() = beeld("niet-bij-klein", "dark") { a.hier.voorbeeld(null, null) }
+    @Test @Config(sdk = [34], qualifiers = "w900dp-h420dp-land-xhdpi") fun nietBijLiggend() = beeld("niet-bij-liggend") { a.hier.voorbeeld(null, null) }
     @Test fun splash() { r.setContent { PaalvinderThema { Splash(1f) } }; foto("splash") }
     @Test fun traject() { r.setContent { PaalvinderThema { TrajectBlad(Regel(traject = true, weg = "A1", zijde = 1, van = 780, tot = 865), a.palen, {}) {} } }; foto("traject") }
     @Test fun auto() { a.hier.voorbeeld(BordTekst("A1", 1, 865), Demo.verkeer); for ((n, w, h) in listOf(Triple("auto", 1280, 720), Triple("auto-smal", 800, 480))) { val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888); BordTekenaar(a, a).teken(android.graphics.Canvas(b), w, h, android.graphics.Rect(w * 2 / 5, 30, w - 30, h - 30), n == "auto"); System.getenv("PV_BEELD")?.let { m -> File(m, "$n.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } } } }

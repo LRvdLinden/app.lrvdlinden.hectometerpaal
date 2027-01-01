@@ -12,7 +12,7 @@
 """Maakt Paalvinder.xcodeproj. Versie en build staan hieronder en gelden voor alle targets.  python3 maak_project.py
 De mappen App, Kern, Gedeeld, Widget, Watch en WatchWidget zijn gesynchroniseerd (Xcode 16+): nieuwe bestanden komen vanzelf in het project."""
 import hashlib, pathlib
-VERSIE, BUILD = "1.0.0", 1
+VERSIE, BUILD = "1.0.0", 2
 CARPLAY = False   # pas op True zodra Apple het recht "CarPlay driving task app" heeft toegekend, zie CARPLAY.md. Zonder dat recht weigert Xcode te ondertekenen.
 TEAM, BUNDLE = "EU3UY476T6", "app.lrvdlinden.hectometerpaal"
 HIER = pathlib.Path(__file__).resolve().parent

@@ -94,8 +94,9 @@ function hpAanmelden(array $in): array {
     return ['ok' => true, 'regels' => count($regels), 'push' => $pf === 'android' || $token !== ''];
 }
 function hpAfmelden(array $in): array {
-    if (hpToestel($in)) foreach (['toestel' => 'id', 'gestuurd' => 'toestel', 'wachtrij' => 'toestel'] as $t => $k) hpDoe("DELETE FROM $t WHERE $k = ?", [strtolower($in['id'])]);
-    return ['ok' => true];
+    $t = hpToestel($in);
+    if ($t) foreach (['toestel' => 'id', 'gestuurd' => 'toestel', 'wachtrij' => 'toestel'] as $tabel => $k) hpDoe("DELETE FROM $tabel WHERE $k = ?", [strtolower($in['id'])]);
+    return ['ok' => true, 'token' => ($t['pf'] ?? '') === 'ios' ? $t['token'] : ''];
 }
 /** Android haalt zijn berichten zelf op, zonder Google-diensten. */
 function hpBerichten(array $in): array {
@@ -110,10 +111,14 @@ function hpProef(array $in): array {
     $t = hpToestel($in);
     if (!$t) throw new HpFout(404, 'Zet eerst meldingen aan');
     if (time() - (int)$t['getest'] < 30) throw new HpFout(429, 'Wacht even met een nieuwe testmelding.');
+    if ($t['pf'] === 'ios' && $t['token'] === '') throw new HpFout(409, 'Zet pushmeldingen uit en weer aan.');
+    if ($t['pf'] === 'ios' && !hpPushKlaar()) throw new HpFout(503, 'De server kan nog geen meldingen naar Apple sturen. Probeer het later opnieuw.');
     hpDoe('UPDATE toestel SET getest = ? WHERE id = ?', [time(), $t['id']]);
     $r = hpRonde('test', 'Testmelding', 'Zo ziet een melding van Paalvinder eruit.');
     hpZetKlaar($r, [$t['id']], 'Testmelding', 'Zo ziet een melding van Paalvinder eruit.', 'paalvinder://meldingen');
     hpVerstuur(8);
+    // Apple zegt meteen of het toestel bekend is: zeg dan niet dat hij verstuurd is
+    if ($t['pf'] === 'ios' && (int)hpVraag('SELECT fout FROM ronde WHERE id = ?', [$r])[0]['fout']) throw new HpFout(502, 'Apple neemt de melding niet aan. Zet pushmeldingen uit en weer aan.');
     return ['ok' => true];
 }
 /** Hooguit één keer per dag per app: telt actieve installaties per versie, met een nummer dat alleen hiervoor is. */
@@ -161,6 +166,11 @@ function hpZetKlaar(int $ronde, array $ids, string $titel, string $tekst, string
     hpDoe('UPDATE ronde SET aantal = aantal + ? WHERE id = ?', [count($ids), $ronde]);
 }
 
+/** Oud nieuws over verkeer heeft geen zin. Een bericht uit het beheer blijft een week klaarstaan voor een Android-telefoon die uit stond. */
+function hpRuimWachtrij(int $nu): void {
+    hpDoe("DELETE FROM wachtrij WHERE op < ? OR (op < ? AND ronde NOT IN (SELECT id FROM ronde WHERE soort = 'beheer'))", [$nu - 7 * 86400, $nu - 6 * 3600]);
+}
+
 /** Vergelijkt de huidige meldingen met de regels van elk toestel. Draait elke minuut (cron) en na elke verversing. */
 function hpKijk(?int $nu = null, ?array $lijst = null): int {
     $nu ??= time();
@@ -172,7 +182,9 @@ function hpKijk(?int $nu = null, ?array $lijst = null): int {
     }
     $slot = fopen(hpPrive() . '/kijk.slot', 'c');
     if (!$slot || !flock($slot, LOCK_EX | LOCK_NB)) return 0;
-    $db = hpAppDb(); $bekend = array_column(hpVraag('SELECT mid, op FROM eerst'), 'op', 'mid'); $begin = !$bekend;
+    $db = hpAppDb(); $bekend = array_column(hpVraag('SELECT mid, op FROM eerst'), 'op', 'mid');
+    // na een pauze (niemand volgde een weg) is onbekend niet hetzelfde als nieuw
+    $begin = (int)hpVraag('SELECT MAX(laatst) n FROM eerst')[0]['n'] < $nu - 1800;
     $db->beginTransaction();
     foreach ($lijst as &$m) {
         $m['mid'] = $m['id'] ?? substr(md5("{$m['weg']}|{$m['z']}|{$m['hm']}|{$m['titel']}"), 0, 12);
@@ -182,7 +194,7 @@ function hpKijk(?int $nu = null, ?array $lijst = null): int {
     unset($m);
     hpDoe('DELETE FROM eerst WHERE laatst < ?', [$nu - 86400]);
     hpDoe('DELETE FROM gestuurd WHERE op < ? AND mid NOT IN (SELECT mid FROM eerst)', [$nu - 86400]);
-    hpDoe('DELETE FROM wachtrij WHERE op < ?', [$nu - 6 * 3600]); // oud nieuws over verkeer heeft geen zin
+    hpRuimWachtrij($nu);
     hpDoe('DELETE FROM ronde WHERE op < ?', [$nu - 60 * 86400]);
     hpDoe('DELETE FROM toestel WHERE gezien < ?', [$nu - 200 * 86400]);
     $n = 0; $ronde = 0;
@@ -215,16 +227,24 @@ function hpPushToken(): string {
     return $t;
 }
 function hpPushLading(array $b): array {
-    return ['aps' => ['alert' => ['title' => $b['titel'], 'body' => $b['tekst']], 'sound' => 'default', 'category' => 'weg', 'thread-id' => (string)strtok($b['titel'], ':')], 'url' => $b['url']];
+    $nieuws = ($b['soort'] ?? '') === 'beheer'; // nieuws hoort niet op het scherm van de auto
+    return ['aps' => ['alert' => ['title' => $b['titel'], 'body' => $b['tekst']], 'sound' => 'default', 'thread-id' => $nieuws ? 'nieuws' : (string)strtok($b['titel'], ':')] + ($nieuws ? [] : ['category' => 'weg']), 'url' => $b['url']];
+}
+/** Wat betekent het antwoord van Apple: gelukt, toestel weg, later opnieuw of mislukt. */
+function hpPushUitkomst(int $code, string $reden): string {
+    if ($code === 200) return 'ok';
+    if ($code === 410 || in_array($reden, ['BadDeviceToken', 'Unregistered', 'DeviceTokenNotForTopic'], true)) return 'weg';
+    return $code === 0 || $code === 429 || $code >= 500 || $reden === 'ExpiredProviderToken' ? 'later' : 'fout';
 }
 /** Stuurt de wachtrij voor iPhone en iPad, binnen een tijdsbudget. De rest volgt bij de volgende ronde. */
 function hpVerstuur(int $seconden = 20): int {
     if (!hpPushKlaar()) return 0;
     $slot = fopen(hpPrive() . '/push.slot', 'c');
     if (!$slot || !flock($slot, LOCK_EX | LOCK_NB)) return 0;
+    hpRuimWachtrij(time());
     $eind = microtime(true) + $seconden; $n = 0; $c = curl_init();
     while (microtime(true) < $eind) {
-        $l = hpVraag("SELECT w.*, t.token, t.env FROM wachtrij w JOIN toestel t ON t.id = w.toestel WHERE t.pf = 'ios' AND t.token <> '' ORDER BY w.id LIMIT 50");
+        $l = hpVraag("SELECT w.*, t.token, t.env, r.soort FROM wachtrij w JOIN toestel t ON t.id = w.toestel LEFT JOIN ronde r ON r.id = w.ronde WHERE t.pf = 'ios' AND t.token <> '' ORDER BY w.id LIMIT 50");
         if (!$l) break;
         foreach ($l as $b) {
             if (microtime(true) >= $eind) break 2;
@@ -232,12 +252,18 @@ function hpVerstuur(int $seconden = 20): int {
             curl_reset($c);
             curl_setopt_array($c, [CURLOPT_URL => 'https://api.' . ($b['env'] === 'sandbox' ? 'sandbox.' : '') . "push.apple.com/3/device/{$b['token']}", CURLOPT_POST => true, CURLOPT_POSTFIELDS => hpJson(hpPushLading($b)),
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_2_0, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 12, CURLOPT_HTTPHEADER => ['authorization: bearer ' . hpPushToken(), 'apns-topic: ' . HP_BUNDEL,
-                    'apns-push-type: alert', 'apns-priority: 10', 'apns-expiration: ' . (time() + 3600), 'content-type: application/json']]);
+                    'apns-push-type: alert', 'apns-priority: 10', 'apns-expiration: ' . (time() + ($b['soort'] === 'beheer' ? 3 * 86400 : 3600)), 'content-type: application/json']]);
             $a = curl_exec($c); $code = (int)curl_getinfo($c, CURLINFO_RESPONSE_CODE); $n++;
-            if ($code === 200) { hpDoe('UPDATE ronde SET ok = ok + 1 WHERE id = ?', [$b['ronde']]); continue; }
-            $reden = is_string($a) ? (string)(json_decode($a, true)['reason'] ?? "HTTP $code") : curl_error($c);
+            $reden = is_string($a) ? (string)(json_decode($a, true)['reason'] ?? "HTTP $code") : curl_error($c); $uitkomst = hpPushUitkomst($code, $reden);
+            if ($uitkomst === 'ok') { hpDoe('UPDATE ronde SET ok = ok + 1 WHERE id = ?', [$b['ronde']]); continue; }
+            if ($uitkomst === 'later') { // storing bij Apple: bewaren en bij de volgende ronde opnieuw
+                if ($reden === 'ExpiredProviderToken') hpDoe("DELETE FROM kv WHERE k = 'apns'");
+                hpDoe('INSERT INTO wachtrij (toestel, ronde, titel, tekst, url, op) VALUES (?,?,?,?,?,?)', [$b['toestel'], $b['ronde'], $b['titel'], $b['tekst'], $b['url'], $b['op']]);
+                hpDoe('UPDATE ronde SET reden = ? WHERE id = ?', [mb_substr($reden, 0, 80), $b['ronde']]);
+                break 2;
+            }
             hpDoe('UPDATE ronde SET fout = fout + 1, reden = ? WHERE id = ?', [mb_substr($reden, 0, 80), $b['ronde']]);
-            if ($code === 410 || in_array($reden, ['BadDeviceToken', 'Unregistered', 'DeviceTokenNotForTopic'], true)) hpDoe("UPDATE toestel SET aan = 0, token = '' WHERE id = ?", [$b['toestel']]);
+            if ($uitkomst === 'weg') hpDoe("UPDATE toestel SET aan = 0, token = '' WHERE id = ?", [$b['toestel']]);
         }
     }
     fclose($slot);

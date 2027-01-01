@@ -30,21 +30,22 @@ struct Bord: View {
     let bord: BordTekst?
     /// Vervangt het getal, voor het startscherm en zolang er nog geen plek is.
     var getal: String?
-    private var toon: String { getal ?? bord?.km ?? "–" }
+    private var toon: String { getal ?? bord?.km ?? "?" }
 
     var body: some View {
         GeometryReader { g in
             let b = g.size.width, r = b * 0.075
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: b * 0.04) {
-                    Schild(weg: bord?.weg ?? "A1", maat: b * 0.115).opacity(bord == nil && getal == nil ? 0.35 : 1)
+                    if let w = bord?.weg { Schild(weg: w, maat: b * 0.115) }
                     if let k = bord?.kant, !k.isEmpty { Text(k).font(.bordVast(b * 0.135)).padding(.top, b * 0.03) }
                     Spacer(minLength: 0)
                     if let l = bord?.letter, !l.isEmpty { Text(l).font(.bordVast(b * 0.135)).padding(.top, b * 0.03) }
                 }
                 Spacer(minLength: 0)
                 Text(toon).font(.bordVast(b * (toon.count > 4 ? 0.3 : 0.36))).tracking(-b * 0.008).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
-                    .contentTransition(.numericText()).frame(maxWidth: .infinity).offset(y: b * 0.045)
+                    .contentTransition(.numericText()).frame(maxWidth: .infinity).offset(y: b * (bord == nil ? 0.03 : 0.045))
+                if bord == nil { Spacer(minLength: 0) }
             }
             .foregroundStyle(.white)
             .padding(.horizontal, b * 0.06).padding(.top, b * 0.055).padding(.bottom, b * 0.02)
