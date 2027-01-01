@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paalvinder</string>
+    <color name="grond">#F1F3F0</color>
+    <color name="groen">#00703C</color>
+    <style name="Thema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/grond</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Thema.Start" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/groen</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_voor</item>
+        <item name="postSplashScreenTheme">@style/Thema</item>
+    </style>
+</resources>

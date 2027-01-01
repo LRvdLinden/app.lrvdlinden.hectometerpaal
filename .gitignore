@@ -3,3 +3,16 @@ __pycache__/
 hectometerpaal-prive/
 config.php
 *.sqlite
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+android/.gradle/
+android/build/
+android/app/build/
+android/.kotlin/
+android/local.properties
+*.jks
+*.keystore
+*.p8
+web/download/*.apk
