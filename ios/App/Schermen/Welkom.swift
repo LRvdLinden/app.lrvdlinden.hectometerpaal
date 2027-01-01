@@ -56,7 +56,11 @@ struct Welkom: View {
         }
     }
     /// De gekozen wegen blijven staan, ook als je nu geen meldingen wilt.
-    private func bewaar() { for w in wegen.sorted() where !Staat.shared.volgt(w) { Staat.shared.regels.append(Regel(weg: w)) } }
+    private func bewaar() {
+        let s = Staat.shared, n = wegen.sorted { $0.localizedStandardCompare($1) == .orderedAscending }.filter { !s.volgt($0) }.prefix(max(0, 12 - s.regels.count))
+        guard !n.isEmpty else { return }
+        s.regels += n.map { Regel(weg: $0) }; Push.shared.gewijzigd()   // staan meldingen al aan, dan weet de server het meteen
+    }
     private func blad(_ t: LocalizedStringKey, _ o: LocalizedStringKey, @ViewBuilder beeld: () -> some View) -> some View {
         let plaat = beeld()
         return GeometryReader { g in ScrollView { VStack(spacing: 22) {
