@@ -42,6 +42,7 @@ try {
         case '/nu': hpNu(); exit;
         case '/wegen': hpWegenPagina(); exit;
         case '/waar-ben-ik': hpWaar(); exit;
+        case '/android': hpAndroid(); exit;
         case '/privacy': hpPrivacy(); exit;
         case '/sitemap.xml': hpSitemap(); exit;
         case '/beheer': header('Location: /beheer/'); exit;

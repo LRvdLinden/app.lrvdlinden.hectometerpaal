@@ -1,0 +1,6 @@
+<IfModule mod_mime.c>
+  AddType application/vnd.android.package-archive .apk
+</IfModule>
+<FilesMatch "^android\.json$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>

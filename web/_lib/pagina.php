@@ -73,7 +73,7 @@ https://pixelforges.nl · hallo@pixelforges.nl
   <nav aria-label="Hoofdmenu">
     <a href="/nu"<?= $pagina === 'nu' ? ' aria-current="page"' : '' ?>>Nu op de weg</a>
     <a href="/wegen"<?= $pagina === 'wegen' ? ' aria-current="page"' : '' ?>>Alle wegen</a>
-    <a class="extra" href="/#uitleg">Het bordje lezen</a>
+    <a class="extra" href="/#app">App</a>
     <a class="pin" href="/waar-ben-ik">Waar ben ik?</a>
   </nav>
 </header>
@@ -84,6 +84,7 @@ function hpVoet(): void {
 <footer class="voet"><div>
   <p>Wegen, palen en snelheden: Rijkswaterstaat<?= $v ? ', bijgewerkt op ' . h(hpDatum($v['datum'])) : '' ?>. Verkeer: NDW. Aan de gegevens kun je geen rechten ontlenen. Bel bij nood altijd 112.</p>
   <nav aria-label="Voettekst">
+    <a href="/android">Android-app</a>
     <a href="https://lrvdlinden.app/contact">Contact</a>
     <a href="/privacy">Privacy</a>
     <a href="/privacy#cookies" data-consent-open>Cookie-instellingen</a>
@@ -156,6 +157,12 @@ function hpHome(): void {
   <section id="wegen"><h2>Kies een weg</h2>
     <div class="schilden"><?php foreach (hpWegen() as $w) if ($w[0][0] === 'A') echo '<a href="/' . strtolower($w[0]) . '">' . hpSchild($w[0]) . '</a>'; ?></div>
     <p><a class="knop geel" href="/wegen#n-wegen">Alle N-wegen per provincie</a></p></section>
+  <section class="app" id="app">
+    <div class="apptekst"><h2>Neem de palen mee onderweg</h2>
+      <p>Paalvinder is de app bij deze site. Hij laat zien bij welke paal je bent, ook zonder bereik, en geeft een seintje bij een ongeval, file of afsluiting op jouw wegen.</p>
+      <p>Gratis voor iPhone, iPad, Apple Watch, CarPlay, Android en Android Auto.</p><?= hpWinkels() ?></div>
+    <img class="toestel" src="<?= hpV('/assets/app/nu.webp') ?>" width="600" height="1299" loading="lazy" alt="Paalvinder toont bord A1 Re 86,5 bij Lieren, met de weg en de verkeersdrukte eronder">
+  </section>
   <section class="twee midden" id="uitleg">
     <div><?= hpBord('A1', 865, 1, 'b', 'les') ?></div>
     <div><h2>Het bordje lezen</h2>
@@ -274,6 +281,38 @@ function hpWaar(): void {
 </main>
 <?php hpVoet(); }
 
+/** De twee winkelknoppen. De App Store-knop is de officiële Nederlandse van Apple. */
+function hpWinkels(): string {
+    return '<div class="winkels"><span class="winkel" role="img" aria-label="App Store: binnenkort"><img src="/assets/app-store-nl.svg" height="55" alt=""><span class="binnenkort">Binnenkort</span></span>'
+        . '<a class="winkel" href="/android" aria-label="Download voor Android (APK)"><img src="/assets/android-knop.svg" width="164" height="55" alt=""></a></div>';
+}
+function hpAndroid(): void {
+    $a = hpLees(HP_WEB . '/download/android.json'); $apk = $a && is_file(HP_WEB . '/download/paalvinder.apk'); $mb = $a ? number_format(($a['size'] ?? 0) / 1e6, 1, ',', '') . ' MB' : 'Nog niet bekend';
+    hpKop('Hectometerpaal-app voor Android (APK) | Paalvinder', 'Download Paalvinder voor Android als gratis APK. Zie bij welke hectometerpaal je bent, ook zonder bereik, met verkeersmeldingen en Android Auto.', '/android', 'android', '/og/android.png', 'Paalvinder voor Android: gratis APK zonder reclame', [
+        ['@type' => 'MobileApplication', 'name' => 'Paalvinder voor Android', 'url' => HP_SITE . '/android', 'operatingSystem' => 'Android 8.0 of nieuwer', 'applicationCategory' => 'TravelApplication', 'inLanguage' => 'nl', 'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'], 'author' => ['@type' => 'Person', 'name' => 'Léon van der Linden', 'url' => 'https://lrvdlinden.app']] + ($a ? ['softwareVersion' => $a['versionName']] : []),
+        ['@type' => 'BreadcrumbList', 'itemListElement' => [['@type' => 'ListItem', 'position' => 1, 'name' => 'Hectometerpaal', 'item' => HP_SITE . '/'], ['@type' => 'ListItem', 'position' => 2, 'name' => 'Android', 'item' => HP_SITE . '/android']]]]);
+    $blok = function (array $l): void { echo '<div class="blokken">'; foreach ($l as [$t, $x]) echo '<div><h3>' . h($t) . '</h3><p>' . h($x) . '</p></div>'; echo '</div>'; }; ?>
+<main id="inhoud" class="inhoud android">
+  <section class="app"><div class="apptekst"><nav class="kruimel" aria-label="Kruimelpad"><a href="/">Hectometerpaal</a><span aria-current="page">Android</span></nav>
+    <h1>Paalvinder voor Android</h1><p>Zie meteen bij welke hectometerpaal je bent, wat er verderop op je weg gebeurt en wat je tegen 112 zegt. Gratis, zonder reclame en zonder account.</p>
+    <p><?= $apk ? '<a class="knop groot-knop" href="/download/paalvinder.apk" download data-actie="apk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>Download voor Android (APK)</a>' : 'De download staat hier binnenkort.' ?></p>
+    <dl class="feiten"><dt>Versie</dt><dd><?= $a ? h($a['versionName']) . ' (' . (int)$a['versionCode'] . ')' : 'Binnenkort' ?></dd><dt>Grootte</dt><dd><?= $mb ?></dd><dt>Gepubliceerd</dt><dd><?= $a ? h(hpDatum(substr($a['published'], 0, 10))) : 'Nog niet' ?></dd><dt>Vereist</dt><dd>Android 8.0 of nieuwer</dd>
+      <?= $a ? '<dt>Wat is nieuw</dt><dd>' . h($a['notes']['nl'] ?? '') . '</dd><dt>SHA-256-controlegetal</dt><dd class="sha">' . h($a['sha256']) . '</dd>' : '' ?></dl></div>
+    <img class="toestel" src="<?= hpV('/assets/app/nu.webp') ?>" width="600" height="1299" alt="Paalvinder op Android: bord A1 Re 86,5 bij Lieren"></section>
+  <section><h2>Wat de app doet</h2><?php $blok([['Waar ben ik', 'Het bord springt mee terwijl je rijdt, met weg, rijbaan en paal. Alle 160.000 palen zitten in de app, dus dit werkt ook zonder bereik.'], ['Verderop op je weg', 'Files, ongevallen, dichte rijstroken en open bruggen, met de afstand erbij. Ook de matrixborden boven de weg.'], ['Meldingen', 'Volg hele wegen of een vast traject op dagen en tijden die jij kiest. Je krijgt een seintje als daar iets gebeurt.'],
+      ['Hulp bij pech', 'Lees voor wat er in beeld staat en bel met één tik 112 of Rijkswaterstaat.'], ['Kaart en zoeken', 'Zoek op weg, paal of plaats en blader per 100 meter. Bewaar palen die je vaker nodig hebt.'], ['Android Auto', 'Het bord groot op het scherm van je auto, met de drukte op de weg eronder.']]); ?></section>
+  <div class="schermen"><?php foreach (['meldingen' => 'Meldingen op de wegen die je volgt', 'hulp' => 'Hulpscherm met de tekst voor de telefoon', 'paal' => 'Alle gegevens van één paal', 'nu-donker' => 'Het beginscherm in het donker'] as $f => $t) echo '<img class="toestel" src="' . hpV("/assets/app/$f.webp") . '" width="600" height="1299" loading="lazy" alt="' . h($t) . '">'; ?></div>
+  <section><h2>Installeren in vier stappen</h2><p class="inl">Paalvinder staat niet in Google Play. Je installeert de APK zelf vanaf deze pagina.</p><ol class="stappen">
+    <li><h3>Downloaden</h3><p>Open deze pagina op je telefoon en tik op Download voor Android. Je browser bewaart paalvinder.apk.</p></li>
+    <li><h3>Onbekende apps toestaan</h3><p>Open het bestand. De eerste keer vraagt Android om toestemming: tik op Instellingen, zet Toestaan van deze bron aan en ga terug.</p></li>
+    <li><h3>Installeren en openen</h3><p>Tik op Installeren en daarna op Openen. Google Play Protect kan eerst vragen de app te scannen, omdat hij niet uit Google Play komt.</p></li>
+    <li><h3>Wegen kiezen</h3><p>Geef toestemming voor je locatie en kies de wegen waarvan je meldingen wilt.</p></li></ol></section>
+  <section class="twee"><div class="tekst"><h2>In Android Auto</h2><p>Android Auto verbergt apps die niet uit Google Play komen. Zo zet je Paalvinder aan:</p></div><ol class="genummerd"><li>Open op je telefoon de instellingen van Android Auto.</li><li>Tik tien keer op Versie en bevestig dat je de ontwikkelaarsinstellingen wilt.</li><li>Open die via de drie puntjes en zet Onbekende bronnen aan.</li><li>Sluit je telefoon opnieuw aan en kies Paalvinder in het menu.</li></ol></section>
+  <section class="proza"><h2>Goed om te weten</h2><p>De app gebruikt geen Google-diensten. Daarom haalt hij meldingen zelf op, ongeveer elk kwartier. Komen ze te laat, zet dan accubesparing voor Paalvinder uit.</p>
+    <p>Is er een nieuwe versie, dan meldt de app dat. Installeer hem over de oude heen: je wegen en instellingen blijven staan.</p><p>Wat de app wel en niet doorgeeft, lees je in de <a href="/privacy#app">privacyverklaring</a>. Vragen? Gebruik het <a href="https://lrvdlinden.app/contact">contactformulier</a>.</p></section>
+</main>
+<?php hpVoet(); }
+
 function hpPrivacy(): void {
     hpKop('Privacy en cookies | Hectometerpaal', 'Wat Hectometerpaal wel en niet van je bewaart: geen account, geen tracking en je gps-plek verlaat je toestel niet.', '/privacy', 'privacy'); ?>
 <main id="inhoud" class="inhoud smal proza">
@@ -282,6 +321,10 @@ function hpPrivacy(): void {
   <h2>Je plek</h2><p>Bij Waar ben ik vraagt je browser of de site je gps mag gebruiken. Het zoeken gebeurt op je eigen toestel. Je coördinaten gaan niet naar onze server. Wel haalt je toestel de palen op van het gebied waar je bent, in vakken van ongeveer 7 bij 11 kilometer. Je plek wordt pas gedeeld als jij op Stuur mijn plek tikt.</p>
   <h2>Bewaarde palen</h2><p>Palen die je bewaart, staan alleen in je eigen browser. Wis je de gegevens van deze site, dan zijn ze weg.</p>
   <h2>Bezoekcijfers</h2><p>We tellen hoe vaak pagina's, wegen en knoppen worden gebruikt. Daarvoor plaatsen we geen cookie. Om bezoekers niet dubbel te tellen maken we van je IP-adres en browsertype een code met een sleutel die elke dag wisselt. Het IP-adres zelf slaan we hiervoor niet op. De hosting kan voor beveiliging een eigen logboek bijhouden.</p>
+  <h2 id="app">De app Paalvinder</h2><p>Alle palen zitten in de app. Je locatie blijft op je toestel. Voor verkeer vraagt de app alleen de gegevens op van de weg waar je bent of die je bekijkt.</p>
+  <p>Zet je meldingen aan, dan bewaren we een willekeurig nummer, de wegen en trajecten die je kiest, de soort meldingen, je app-versie en op iPhone en iPad de code waarmee Apple de melding bezorgt. Die code gaat ook naar stats.lrvdlinden.app, onze eigen server, voor bericht over een nieuwe versie. Zet je meldingen uit, dan wissen we je wegen meteen. Gebruik je de app 200 dagen niet, dan gaat alles vanzelf weg.</p>
+  <p>De Android-app telt hooguit één keer per dag mee met een willekeurig nummer, je app-versie en Android-versie. Zo weten we welke versies in gebruik zijn.</p>
+  <p>Kaarten komen op iPhone en iPad van Apple en op Android van PDOK. Die ontvangen je IP-adres en het deel van de kaart dat je bekijkt.</p>
   <h2 id="cookies">Cookies en Apple Kaarten</h2>
   <p>Kies je voor Accepteren, dan laden we Apple Kaarten. Apple ontvangt dan je IP-adres en het deel van de kaart dat je bekijkt. Kies je voor Alleen noodzakelijk, dan tekenen we zelf een eenvoudige kaart en gaat er niets naar Apple.</p>
   <p>We bewaren je keuze 12 maanden in je browser onder de naam <code>hectometerpaal_consent</code>, als cookie en in de lokale opslag.</p>
@@ -302,7 +345,7 @@ function hpSitemap(): void {
     header('Content-Type: application/xml; charset=utf-8');
     $d = hpLees(HP_WEB . '/data/versie.json')['datum'] ?? null;
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-    foreach (['/', '/nu', '/wegen', '/waar-ben-ik', '/privacy'] as $p) echo '<url><loc>' . HP_SITE . $p . "</loc></url>\n";
+    foreach (['/', '/nu', '/wegen', '/waar-ben-ik', '/android', '/privacy'] as $p) echo '<url><loc>' . HP_SITE . $p . "</loc></url>\n";
     foreach (hpWegen() as $w) echo '<url><loc>' . HP_SITE . '/' . strtolower($w[0]) . '</loc>' . ($d ? "<lastmod>$d</lastmod>" : '') . "</url>\n";
     echo "</urlset>\n";
 }
