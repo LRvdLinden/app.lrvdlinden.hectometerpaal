@@ -60,7 +60,9 @@ final class Staat {
         if u.scheme == "paalvinder" { if let h = u.host(), h != "paal" { d = [h] } } else if u.host() != Paalvinder.site.host() { return }
         guard let eerste = d.first?.lowercased() else { return }
         switch eerste {
-        case "meldingen", "nu" where u.scheme != "paalvinder": tab = .meldingen; open = nil; hulp = false
+        case "nu" where u.scheme == "paalvinder": tab = .nu; open = nil
+        case "open": break
+        case "meldingen", "nu": tab = .meldingen; open = nil; hulp = false
         case "hulp", "waar-ben-ik": tab = .nu; open = nil; hulp = eerste == "hulp"
         default:
             guard Palen.shared.weg(eerste) != nil else { return }

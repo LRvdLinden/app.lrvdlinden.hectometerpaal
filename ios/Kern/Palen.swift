@@ -42,7 +42,7 @@ final class Palen: @unchecked Sendable {
         var op = 8 + lengte
         func kolom<T>(_ t: T.Type) -> [T] {
             defer { op += k.n * MemoryLayout<T>.size }
-            return d.withUnsafeBytes { p in [T](unsafeUninitializedCapacity: k.n) { b, n in _ = UnsafeMutableRawBufferPointer(b).copyBytes(from: p[op..<(op + k.n * MemoryLayout<T>.size)]); n = k.n } }
+            return d.withUnsafeBytes { p in [T](unsafeUninitializedCapacity: k.n) { b, n in UnsafeMutableRawBufferPointer(b).copyBytes(from: p[op..<(op + k.n * MemoryLayout<T>.size)]); n = k.n } }
         }
         lat = kolom(Int32.self); lon = kolom(Int32.self); hm = kolom(UInt16.self); pl = kolom(UInt16.self); gm = kolom(UInt16.self)
         kant = kolom(UInt8.self); bh = kolom(UInt8.self); dag = kolom(UInt8.self); nacht = kolom(UInt8.self)

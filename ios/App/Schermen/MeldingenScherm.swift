@@ -107,8 +107,11 @@ struct WegKiezer: View {
 struct TrajectBlad: View {
     @Environment(\.dismiss) private var sluit
     @State var r: Regel
-    @State private var van = "", tot = "", kiest = false
+    @State private var van = ""
+    @State private var tot = ""
+    @State private var kiest = false
     let klaar: (Regel) -> Void
+    init(r: Regel, klaar: @escaping (Regel) -> Void) { _r = State(initialValue: r); self.klaar = klaar }
     private func hm(_ s: String) -> Int? { Double(s.replacingOccurrences(of: ",", with: ".")).flatMap { $0 >= 0 && $0 < 1000 ? Int(($0 * 10).rounded()) : nil } }
     private var goed: Bool { if let a = hm(van), let b = hm(tot) { return a != b && r.dagen > 0 && r.start != r.eind }; return false }
     var body: some View {

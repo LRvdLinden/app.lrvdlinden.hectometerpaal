@@ -10,7 +10,9 @@ final class Hier: NSObject, @preconcurrency CLLocationManagerDelegate {
 
     private(set) var stand = Stand.uit
     private(set) var paal: Paal?
-    private(set) var meter = 0.0, snelheid = 0.0, nauwkeurig = 0.0
+    private(set) var meter = 0.0
+    private(set) var snelheid = 0.0
+    private(set) var nauwkeurig = 0.0
     private(set) var plek: CLLocationCoordinate2D?
     private(set) var op = Date.distantPast
     /// Sta je niet bij een genummerde weg, dan de dichtstbijzijnde paal binnen 20 kilometer.

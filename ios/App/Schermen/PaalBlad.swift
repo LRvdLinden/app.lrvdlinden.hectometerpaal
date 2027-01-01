@@ -9,6 +9,7 @@ struct PaalBlad: View {
     @State var paal: Paal
     @State private var verkeer: Verkeer?
     @State private var fout = false
+    init(paal: Paal) { _paal = State(initialValue: paal) }
 
     var body: some View {
         NavigationStack {
