@@ -53,7 +53,8 @@ class BeeldTest {
     @Test fun welkom0() = welkom(0)
     @Test fun welkom1() = welkom(1)
     @Test fun welkom2() = welkom(2)
-    @Test fun welkom3() = welkom(3, w = "dark")
+    @Test fun welkom3() = welkom(3)
+    @Test fun welkom4() = welkom(4, w = "dark")
     @Test @Config(sdk = [34], qualifiers = "w320dp-h600dp-xhdpi", fontScale = 1.5f) fun welkomKlein() = welkom(1, "welkom-klein")
     @Test fun splash() { r.setContent { PaalvinderThema { Splash(1f) } }; foto("splash") }
     @Test fun traject() { r.setContent { PaalvinderThema { TrajectBlad(Regel(traject = true, weg = "A1", zijde = 1, van = 780, tot = 865), a.palen, {}) {} } }; foto("traject") }

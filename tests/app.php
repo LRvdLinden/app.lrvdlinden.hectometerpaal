@@ -59,6 +59,7 @@ ok((int)hpVraag("SELECT COUNT(*) n FROM toestel WHERE pf = 'ios'")[0]['n'] === 1
 hpActief(['wie' => $id(1), 'pf' => 'android', 'versie' => '1.0.0']); $s = hpAppStand();
 ok($s['toestellen'] === ['ios' => 1, 'android' => 2] && $s['actief']['maand'] === 1 && $s['wegen'][0][0] === 'A1', 'cijfers in het beheer');
 hpAfmelden($a); ok(!hpVraag('SELECT 1 FROM gestuurd WHERE toestel = ?', [$id(1)]) && fout(fn() => hpBerichten($a)) === 404, 'afmelden wist alles');
+ok(hpAanmelden(['id' => $id(5), 'regels' => []] + $a)['regels'] === 0 && hpNieuws(['titel' => 'T', 'tekst' => 'x'])['ontvangers'] === 3, 'aanmelden zonder wegen kan, voor nieuws');
 for ($i = 10, $c = 0; $i < 50 && !$c; $i++) $c = fout(fn() => hpAanmelden(['id' => $id($i)] + $a));
 ok($c === 429, 'rem op aanmeldingen');
 // inlog met token

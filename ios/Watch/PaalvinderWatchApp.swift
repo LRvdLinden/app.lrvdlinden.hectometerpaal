@@ -37,7 +37,7 @@ struct WatchHoofd: View {
             #if DEBUG
             if let s = UserDefaults.standard.string(forKey: "scherm") { var v = Verkeer(weg: "A1", op: .now); v.druk["1"] = [.init(hm: 866, snelheid: 104, aantal: 2460)]
                 v.meldingen = [.init(weg: "A1", z: 1, l: "", hm: 878, tot: 892, la: 0, lo: 0, plaats: "Apeldoorn", ri: "Richting Duitsland", titel: "File van 1,4 km", soort: "file", tekst: "", van: 1, eind: nil), .init(weg: "A1", z: 1, l: "", hm: 883, tot: nil, la: 0, lo: 0, plaats: "Apeldoorn", ri: "Richting Duitsland", titel: "Ongeval", soort: "ongeval", tekst: "", van: 1, eind: nil)]
-                hier.voorbeeld(.init(weg: "A1", zijde: 1, hm: 865, letter: ""), v); blad = ["straks": 1, "hulp": 2][s] ?? 0 }
+                hier.voorbeeld(.init(weg: "A1", zijde: 1, hm: 865, letter: ""), v); blad = ["straks": 1, "hulp": 2][s] ?? 0; if s == "los" { hier.voorbeeldLos() } }
             #endif
             try? await Task.sleep(for: .milliseconds(900)); withAnimation { splash = false }
         }

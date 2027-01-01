@@ -12,7 +12,7 @@ on:
       notes_nl:
         description: Wat is nieuw
         required: false
-        default: "Dit is de eerste versie van Paalvinder. Zie bij welke hectometerpaal je bent, ook zonder bereik, met verkeersdrukte en meldingen voor je wegen."
+        default: "Een duidelijker app-icoon en een welkomstscherm dat vraagt of je meldingen wilt. Zie bij welke hectometerpaal je bent, ook zonder bereik, met verkeersdrukte en meldingen voor je wegen."
   push:
     branches: [main]
     paths: ["android/**", ".github/workflows/android.yml"]

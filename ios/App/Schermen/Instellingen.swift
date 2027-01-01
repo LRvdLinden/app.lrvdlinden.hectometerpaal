@@ -47,10 +47,11 @@ struct WatIsNieuw: View {
     var body: some View {
         NavigationStack {
             List { Section(Paalvinder.versie) {
+                Label("Duidelijker app-icoon en een welkomstscherm dat vraagt of je meldingen wilt.", systemImage: "sparkles")
                 Label("Zie meteen bij welke hectometerpaal je bent, ook zonder bereik.", systemImage: "signpost.right")
                 Label("Verkeersdrukte, matrixborden en hinder op jouw weg.", systemImage: "car.2")
                 Label("Meldingen voor je wegen en je vaste traject.", systemImage: "bell")
-                Label("Ook op je Apple Watch en in CarPlay.", systemImage: "applewatch")
+                Label("Ook op je Apple Watch.", systemImage: "applewatch")
             }.labelStyle(RegelStijl()) }.navigationTitle("Wat is nieuw").navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .confirmationAction) { Button("Klaar") { sluit() } } }
         }
     }

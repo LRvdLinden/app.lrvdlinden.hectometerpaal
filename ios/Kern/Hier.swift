@@ -100,5 +100,6 @@ final class Hier: NSObject, @preconcurrency CLLocationManagerDelegate {
 
     #if DEBUG
     func voorbeeld(_ b: BordTekst, _ v: Verkeer?) { demo = true; paal = Palen.shared.zoek(b); plek = paal?.plek; meter = 12; nauwkeurig = 5; snelheid = 27; stand = .weg; verkeer = v; op = .now }
+    func voorbeeldLos() { demo = true; paal = nil; stand = .los; verkeer = nil; verder = Palen.shared.zoek(BordTekst(weg: "A50", zijde: 2, hm: 2096, letter: "")).map { ($0, 1300) } }
     #endif
 }

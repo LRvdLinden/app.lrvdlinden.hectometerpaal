@@ -78,7 +78,7 @@ struct Lint: View {
                         Rectangle().fill(.white).frame(width: heel ? 4 : 3, height: heel ? 20 : 12).offset(y: 15)
                         Text(p.bord.km).font(.bordVast(ik ? 19 : heel ? 17 : 14)).foregroundStyle(ik ? Theme.geel : .white).fixedSize().offset(y: 40)
                     }
-                    .frame(width: stap).position(x: x, y: 50).frame(height: 100)
+                    .frame(width: stap, height: g.size.height, alignment: .top).position(x: x, y: g.size.height / 2)
                 }
                 HStack(spacing: 30) { ForEach(0..<Int(g.size.width / 70) + 2, id: \.self) { _ in Rectangle().fill(.white).frame(width: 40, height: 5) } }.offset(x: -14, y: 78)
             }
