@@ -1,0 +1,17 @@
+{
+ "sourceLanguage": "nl",
+ "version": "1.0",
+ "strings": {
+  "CFBundleDisplayName": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paalvinder"
+     }
+    }
+   }
+  }
+ }
+}
