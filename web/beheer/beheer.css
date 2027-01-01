@@ -1,0 +1,21 @@
+/*!
+ * © 2027 PixelForges. Alle rechten voorbehouden.
+ * Deze code (geheel of gedeeltelijk) is eigendom van PixelForges en mag niet
+ * worden gekopieerd, hergebruikt, aangepast of verspreid zonder voorafgaande
+ * schriftelijke toestemming.
+ * Toestemming aanvragen: https://pixelforges.nl (contactformulier) of hallo@pixelforges.nl
+ *
+ * © 2027 PixelForges. All rights reserved.
+ * This code (in whole or in part) is the property of PixelForges and may not be
+ * copied, reused, modified or distributed without prior written permission.
+ * Request permission: https://pixelforges.nl (contact form) or hallo@pixelforges.nl
+ */
+main{max-width:1180px;margin:0 auto;padding:36px 24px 80px}
+.kop nav button{border:0;background:none;border-radius:9px;min-height:44px;padding:5px 14px 0;font-weight:700;font-size:16px}.kop nav button:hover{background:var(--vlak)}
+.inlog{max-width:380px;margin:40px auto;display:flex;flex-direction:column;gap:10px}.inlog h1{margin-bottom:10px}.inlog input{height:50px;border:2px solid #76807C;border-radius:9px;padding:4px 12px 0}.inlog label{font-weight:600}.inlog .knop{margin-top:10px}
+#bord{display:flex;flex-direction:column;gap:44px}#bord h2{font-size:24px;letter-spacing:0;margin-bottom:14px}.rij{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}select{font:inherit;height:46px;border:2px solid #76807C;border-radius:9px;background:#fff;padding:3px 10px 0}
+.cijfers{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.cijfers div{background:var(--vlak);border-radius:12px;padding:18px 18px 12px}.cijfers b{display:block;font-size:34px;font-weight:900;line-height:1.1;letter-spacing:-.02em}.cijfers span{font-size:16px}.cijfers .goed{background:#D5EEDF}.cijfers .let{background:#FFF1C2}
+.grafiek{display:flex;align-items:flex-end;gap:3px;height:220px;border-bottom:2px solid var(--inkt);position:relative}.grafiek button{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;display:flex;align-items:flex-end;position:relative}.grafiek i{display:block;width:100%;background:var(--groen);border-radius:3px 3px 0 0;min-height:1px}.grafiek button:hover i,.grafiek button:focus i{background:var(--rood)}
+.grafiek button span{display:none;position:absolute;z-index:3;bottom:100%;left:50%;transform:translate(-50%,40px);background:var(--inkt);color:#fff;border-radius:8px;padding:9px 12px 6px;font-size:15px;line-height:1.35;white-space:nowrap}.grafiek button:hover span,.grafiek button:focus span{display:block}.grafiek button:first-child span{left:0;transform:translateY(40px)}.grafiek button:last-child span{left:auto;right:0;transform:translateY(40px)}
+.tabel{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:17px}th,td{text-align:left;padding:11px 16px 8px 0;border-bottom:1px solid #C9D0CD}thead th{font-size:15px;color:var(--zacht);border-bottom:3px solid var(--groen)}
+.kolommen{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}.kolommen li{display:flex;justify-content:space-between;gap:12px;padding:9px 0 6px;border-bottom:1px solid #C9D0CD}.kolommen li b{font-variant-numeric:tabular-nums}

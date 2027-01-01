@@ -1,0 +1,39 @@
+# Haalt elke maand de nieuwe palen, wegen en maximumsnelheden op en zet ze op de site (met een GitHub-token, zonder FTP).
+name: Palen bijwerken
+on:
+  schedule:
+    - cron: "23 3 8 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  palen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Data bouwen
+        run: |
+          python3 tools/bouw-data.py data
+          python3 -c 'import json; n=json.load(open("data/versie.json"))["palen"]; print(n, "palen"); assert n > 140000, "verdacht weinig palen, niet geplaatst"'
+      - name: In delen naar de site sturen
+        run: |
+          set -euo pipefail
+          cd data
+          # losse ZIP-delen van hooguit 60 bestanden blijven onder de uploadlimiet van de hosting; versie.json als laatste
+          find weg vak -name '*.json' | sort | split -l 60 - /tmp/deel-
+          printf 'wegen.json\nplaatsen.json\nlussen.json\nversie.json\n' > /tmp/deel-zz
+          for d in /tmp/deel-*; do
+            rm -f /tmp/deel.zip; zip -q /tmp/deel.zip -@ < "$d"; goed=0
+            for poging in 1 2 3 4; do
+              OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://hectometerpaal.lrvdlinden.app/beheer" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')
+              echo "::add-mask::$OIDC"
+              curl -sS -o /tmp/a.json -X POST https://hectometerpaal.lrvdlinden.app/beheer/api/data -A "Hectometerpaal-palen (GitHub Actions)" -H "Authorization: Bearer $OIDC" -H 'Content-Type: application/zip' --data-binary @/tmp/deel.zip || true
+              if python3 -c 'import json,sys; sys.exit(0 if json.load(open("/tmp/a.json")).get("bestanden") else 1)' 2>/dev/null; then goed=1; break; fi
+              sleep 15
+            done
+            [ "$goed" = 1 ] || { echo "::error::$(basename "$d"): $(head -c 160 /tmp/a.json)"; exit 1; }
+            echo "$(basename "$d"): $(cat /tmp/a.json)"
+          done

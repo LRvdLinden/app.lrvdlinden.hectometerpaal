@@ -1,0 +1,38 @@
+# Zet de Apple-sleutel en de beheer-inlog op hectometerpaal.lrvdlinden.app, zonder FTP. De site controleert het GitHub-token (OIDC)
+# en neemt alleen deze workflow op main aan. Geen enkele waarde komt in de repo, in een ZIP of in het log.
+# De secrets komen hier via de workflow "Hectometerpaal beheer" in LRvdLinden/app.lrvdlinden.secrets.
+name: Beheer-config
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  config:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Instellingen naar de site sturen
+        env:
+          BEHEER_USER: ${{ secrets.BEHEER_USER }}
+          BEHEER_PASSWORD: ${{ secrets.BEHEER_PASSWORD }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+          MAPKITJS_KEY_ID: ${{ secrets.MAPKITJS_KEY_ID }}
+          MAPKITJS_P8_CERT: ${{ secrets.MAPKITJS_P8_CERT }}
+        run: |
+          set -euo pipefail
+          for v in BEHEER_USER BEHEER_PASSWORD TEAM_ID MAPKITJS_KEY_ID MAPKITJS_P8_CERT; do [ -n "${!v}" ] || { echo "::error::$v ontbreekt"; exit 1; }; done
+          umask 077
+          python3 -c 'import json,os; print(json.dumps({k: os.environ[k] for k in ["BEHEER_USER","BEHEER_PASSWORD","TEAM_ID","MAPKITJS_KEY_ID","MAPKITJS_P8_CERT"]}))' > /tmp/body.json
+          for poging in 1 2 3 4 5 6; do
+            OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://hectometerpaal.lrvdlinden.app/beheer" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')
+            echo "::add-mask::$OIDC"
+            code=$(curl -sS -o /tmp/antwoord.json -w '%{http_code}' -X POST https://hectometerpaal.lrvdlinden.app/beheer/api/setup \
+              -A "Hectometerpaal-config (GitHub Actions)" -H "Authorization: Bearer $OIDC" -H 'Content-Type: application/json' --data-binary @/tmp/body.json) || code=000
+            if python3 -c 'import json,sys; sys.exit(0 if json.load(open("/tmp/antwoord.json")).get("ok") else 1)' 2>/dev/null; then
+              rm -f /tmp/body.json; echo "Klaar: $(cat /tmp/antwoord.json)"
+              [ "$(curl -sS -o /dev/null -w '%{http_code}' https://hectometerpaal.lrvdlinden.app/api/kaart)" = 200 ] && echo "Apple Kaarten-token werkt" || echo "::warning::De site geeft nog geen Apple Kaarten-token"
+              exit 0
+            fi
+            echo "Poging $poging: HTTP $code, $(head -c 160 /tmp/antwoord.json | tr '\n' ' ')"; sleep 20
+          done
+          rm -f /tmp/body.json; echo "::error::De site nam de instellingen niet aan"; exit 1

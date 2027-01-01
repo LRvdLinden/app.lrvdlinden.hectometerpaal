@@ -1,0 +1,5 @@
+.cache/
+__pycache__/
+hectometerpaal-prive/
+config.php
+*.sqlite

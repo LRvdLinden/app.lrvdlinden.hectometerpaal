@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+© 2027 PixelForges. Alle rechten voorbehouden.
+Deze code (geheel of gedeeltelijk) is eigendom van PixelForges en mag niet
+worden gekopieerd, hergebruikt, aangepast of verspreid zonder voorafgaande
+schriftelijke toestemming.
+Toestemming aanvragen: https://pixelforges.nl (contactformulier) of hallo@pixelforges.nl
+
+© 2027 PixelForges. All rights reserved.
+This code (in whole or in part) is the property of PixelForges and may not be
+copied, reused, modified or distributed without prior written permission.
+Request permission: https://pixelforges.nl (contact form) or hallo@pixelforges.nl
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Beheer | Hectometerpaal</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/stijl.css">
+<link rel="stylesheet" href="/beheer/beheer.css">
+<script src="/beheer/beheer.js" defer></script>
+</head>
+<body data-pagina="beheer">
+<header class="kop"><a class="merk" href="/"><img src="/assets/icoon.svg" alt="" width="44" height="44"><span>Beheer</span></a>
+  <nav id="menu" hidden><button type="button" id="ververs">Ververs verkeer</button><button type="button" id="uit">Uitloggen</button></nav></header>
+<main>
+  <form id="inlog" class="inlog" hidden>
+    <h1>Inloggen</h1>
+    <label for="user">Gebruikersnaam</label><input id="user" name="username" autocomplete="username" autocapitalize="none" required>
+    <label for="pw">Wachtwoord</label><input id="pw" name="password" type="password" autocomplete="current-password" required>
+    <button class="knop vol">Inloggen</button><p class="fout" id="fout" role="alert" hidden></p>
+  </form>
+  <div id="bord" hidden>
+    <div class="rij"><h1>Hectometerpaal</h1><label>Periode <select id="dagen"><option value="7">7 dagen</option><option value="30" selected>30 dagen</option><option value="90">90 dagen</option><option value="365">1 jaar</option></select></label></div>
+    <section class="cijfers" id="cijfers"></section>
+    <section><h2>Bezoekers per dag</h2><div class="grafiek" id="grafiek"></div></section>
+    <section><h2>Bronnen</h2><div class="tabel"><table><thead><tr><th scope="col">Bron</th><th scope="col">Staat</th><th scope="col">Laatst opgehaald</th><th scope="col">Aantal</th><th scope="col">Duur</th></tr></thead><tbody id="bronnen"></tbody></table></div></section>
+    <section class="kolommen" id="lijsten"></section>
+  </div>
+</main>
+</body>
+</html>

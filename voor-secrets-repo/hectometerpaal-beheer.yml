@@ -1,0 +1,32 @@
+# Zet de geheimen voor hectometerpaal.lrvdlinden.app als secrets in LRvdLinden/app.lrvdlinden.hectometerpaal en start daar Beheer-config.
+# Dit bestand hoort in LRvdLinden/app.lrvdlinden.secrets, map .github/workflows/. Alleen met de hand te starten.
+#   BEHEER_APP_USER / BEHEER_APP_PASSWORD  → BEHEER_USER / BEHEER_PASSWORD
+#   MAPKITJS_KEY_ID, MAPKITJS_P8_CERT, TEAM_ID → zelfde namen (Apple Kaarten)
+#   FINE_GRAINED_PERSONAL_ACCESS_TOKEN: Secrets + Actions: Read and write op LRvdLinden/app.lrvdlinden.hectometerpaal
+name: Hectometerpaal beheer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  copy:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ secrets.FINE_GRAINED_PERSONAL_ACCESS_TOKEN }}
+      R: LRvdLinden/app.lrvdlinden.hectometerpaal
+    steps:
+      - name: Secrets zetten
+        env:
+          BEHEER_USER: ${{ secrets.BEHEER_APP_USER }}
+          BEHEER_PASSWORD: ${{ secrets.BEHEER_APP_PASSWORD }}
+          TEAM_ID: ${{ secrets.TEAM_ID || 'EU3UY476T6' }}
+          MAPKITJS_KEY_ID: ${{ secrets.MAPKITJS_KEY_ID }}
+          MAPKITJS_P8_CERT: ${{ secrets.MAPKITJS_P8_CERT }}
+        run: |
+          set -euo pipefail
+          for v in GH_TOKEN BEHEER_USER BEHEER_PASSWORD TEAM_ID MAPKITJS_KEY_ID MAPKITJS_P8_CERT; do [ -n "${!v}" ] || { echo "::error::$v ontbreekt"; exit 1; }; done
+          for v in BEHEER_USER BEHEER_PASSWORD TEAM_ID MAPKITJS_KEY_ID MAPKITJS_P8_CERT; do
+            printf '%s' "${!v}" | gh secret set "$v" --repo "$R" > /dev/null 2>&1 || { echo "::error::$v zetten mislukt: het token heeft Secrets: Read and write op $R nodig"; exit 1; }
+          done
+      - name: Beheer-config starten
+        run: gh workflow run beheer-config.yml -R "$R" --ref main
