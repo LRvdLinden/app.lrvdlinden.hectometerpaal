@@ -102,7 +102,7 @@
   function home() {
     var S = { w: null, d: null, z: 1, l: "", r: [], i: 0 }, sleep = null, v = null, rust = 0;
     var podium = $("podium"), strook = $("strook"), vakken = $("vakken"), B = 76, nodes = [];
-    var kaart = new HP.Kaart($("kaart"), { marge: function (b) { return b > 1000 ? { l: 440, r: 330, t: 70, b: 128 } : { l: 0, r: 0, t: document.querySelector(".paalbord").getBoundingClientRect().bottom - podium.getBoundingClientRect().top + 62, b: podium.getBoundingClientRect().bottom - $("wijzer").getBoundingClientRect().top + 6 }; }, klik: tik });
+    var kaart = new HP.Kaart($("kaart"), { marge: function (b) { return innerWidth > 1100 ? { l: 440, r: 330, t: 70, b: 128 } : { l: 0, r: 0, t: document.querySelector(".paalbord").getBoundingClientRect().bottom - podium.getBoundingClientRect().top + 62, b: podium.getBoundingClientRect().bottom - $("wijzer").getBoundingClientRect().top + 6 }; }, klik: tik });
     function tik(lat, lon, max) { dichtbij(lat, lon, 1).then(function (r) { if (r[0] && r[0].m <= Math.max(max * 2, 150)) ga(r[0].w, r[0].h, r[0].z, r[0].l); }); }
     /** Rij palen van deze baan, op volgorde van kilometer. */
     function rij(d, z, l) { return d.p.filter(function (p) { return p[0] === z && p[1] === l; }); }
@@ -144,7 +144,7 @@
     }
     /** De strook: één vak per paal, in de kleur van de drukte. */
     function teken() {
-      var midden = strook.clientWidth > 1000 ? 246 : strook.clientWidth / 2, van = Math.floor(S.i - midden / B) - 1, tot = Math.ceil(S.i + (strook.clientWidth - midden) / B) + 1, n = 0;
+      var midden = innerWidth > 1100 ? 246 : strook.clientWidth / 2, van = Math.floor(S.i - midden / B) - 1, tot = Math.ceil(S.i + (strook.clientWidth - midden) / B) + 1, n = 0;
       for (var i = Math.max(0, van); i <= Math.min(S.r.length - 1, tot); i++) {
         var p = S.r[i], e = nodes[n] || (nodes[n] = vakken.appendChild(el("div", "vak")), nodes[n].appendChild(el("i")), nodes[n].appendChild(el("b")), nodes[n].appendChild(el("span")), nodes[n]);
         e.style.display = ""; e.style.transform = "translateX(" + (midden + (i - S.i) * B - B / 2).toFixed(1) + "px)"; e.firstChild.style.background = v ? KLEUR[graad(meting(v, S.z, S.l, p[2]), p[8], S.l)] : KLEUR[0];
