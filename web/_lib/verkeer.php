@@ -55,6 +55,8 @@ function hpNaAntwoord(array $bronnen): void {
     if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
     elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
     foreach ($oud as $n) hpVervers($n);
+    // bezoekers van de site verversen ook: dan meteen kijken of iemand een melding wil
+    if (in_array('meldingen', $oud, true) && function_exists('hpKijk') && hpKijk()) hpVerstuur(10);
 }
 
 /** Leest een .xml.gz in stukken die eindigen op $eind, zodat het geheugen klein blijft. */
@@ -169,6 +171,7 @@ function hpMeldingen(string $tmp): array {
         $delen = array_slice(preg_split('~<sit:situationRecord (?=xsi:type)~', $s) ?: [], 1);
         if (!$delen) continue;
         $gezien++;
+        $sid = preg_match('/<sit:situation [^>]*id="([^"]+)/', $s, $x) ? substr(md5($x[1]), 0, 12) : null;
         $m = ['p' => 0, 'titel' => '', 'soort' => '', 'extra' => [], 'punten' => [], 'koers' => null, 'van' => null, 'tot' => null];
         foreach ($delen as $r) {
             $van = strtotime((string)hpTag('overallStartTime', $r)) ?: null; $tot = strtotime((string)hpTag('overallEndTime', $r)) ?: null;
@@ -233,7 +236,7 @@ function hpMeldingen(string $tmp): array {
         $k = hpKoppel($m['punten'], $m['koers']);
         if (!$k) continue;
         if (!empty($m['werk']) && $m['titel'] !== 'Werkzaamheden') array_unshift($m['extra'], 'Door werkzaamheden.');
-        $uit[] = $k + ['titel' => $m['titel'], 'soort' => $m['soort'], 'tekst' => implode(' ', array_slice(array_unique($m['extra']), 0, 4)), 'van' => $m['van'], 'eind' => $m['tot'], 'p' => $m['p']];
+        $uit[] = $k + ($sid ? ['id' => $sid] : []) + ['titel' => $m['titel'], 'soort' => $m['soort'], 'tekst' => implode(' ', array_slice(array_unique($m['extra']), 0, 4)), 'van' => $m['van'], 'eind' => $m['tot'], 'p' => $m['p']];
     }
     if (!$gezien) throw new RuntimeException('Geen meldingen in het bestand');
     // zelfde hinder in meerdere berichten: één keer tonen

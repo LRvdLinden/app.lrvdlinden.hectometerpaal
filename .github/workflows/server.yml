@@ -1,0 +1,19 @@
+# Test de serverkant (PHP) en het beheer bij elke wijziging. Zet niets online.
+name: Server
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "tests/**", ".github/workflows/server.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.2", extensions: "pdo_sqlite, openssl, curl, gd" }
+      - run: find web tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - run: php tests/app.php
+      - run: for f in web/assets/*.js web/beheer/*.js web/sw.js; do node --check "$f"; done

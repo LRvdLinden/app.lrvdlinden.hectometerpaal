@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Zo ziet je Watch bij welke hectometerpaal je bent. Je locatie gaat niet naar onze server.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>PaalvinderOverpass-Black.ttf</string>
+		<string>PaalvinderOverpass-Bold.ttf</string>
+		<string>PaalvinderOverpass-SemiBold.ttf</string>
+		<string>PaalvinderOverpass-Regular.ttf</string>
+	</array>
+	<key>WKApplication</key>
+	<true/>
+	<key>WKCompanionAppBundleIdentifier</key>
+	<string>app.lrvdlinden.hectometerpaal</string>
+	<key>WKRunsIndependentlyOfCompanionApp</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+App: Paalvinder (app.lrvdlinden.hectometerpaal)
+Category: Driving task
+
+Paalvinder shows drivers in the Netherlands which hectometre post (the green roadside location marker) they are passing. Emergency services and the road authority Rijkswaterstaat ask for this number when you report a breakdown, accident or obstacle. In CarPlay the app shows the current road, carriageway and post, the speed limit, and road information ahead on the same road: accidents, queues, closed lanes and bridge openings, from the official NDW open data.
+
+Templates: CPTabBarTemplate with two CPListTemplates. No map, no routing, no text entry. Data refreshes at most once every 10 seconds. Location is processed on the device only.

@@ -18,6 +18,7 @@ ini_set('display_errors', '0');
 require __DIR__ . '/_lib/kern.php';
 require __DIR__ . '/_lib/verkeer.php';
 require __DIR__ . '/_lib/sleutels.php';
+require __DIR__ . '/_lib/app.php';
 require __DIR__ . '/_lib/pagina.php';
 
 $pad = rawurldecode((string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
@@ -96,6 +97,13 @@ function hpApi(string $methode, string $pad): never {
             $m = array_merge(hpStand('meldingen')['lijst'] ?? [], hpStand('bruggen')['lijst'] ?? []);
             hpUit(['weg' => $n, 't' => $d['t'] ?? null, 'druk' => $d ? (object)($d['wegen'][$w[2]] ?? []) : null, 'borden' => $b ? (object)($b['wegen'][$n] ?? []) : null,
                 'meldingen' => array_values(array_filter($m, fn($x) => $x['weg'] === $n))], $nodig);
+        case 'POST /api/app/toestel': $in = hpBody(); $d = hpAanmelden($in);
+            hpDaarna($d, function () use ($in) { if (($in['pf'] ?? '') === 'ios' && !empty($in['token'])) hpNaarStats('/apple/register', ['token' => $in['token'], 'platform' => ($in['ipad'] ?? false) ? 'ipados' : 'ios', 'env' => $in['env'] ?? '', 'version' => $in['versie'] ?? '', 'build' => $in['build'] ?? null, 'locale' => 'nl']); });
+        case 'POST /api/app/weg': hpAntwoord(hpAfmelden(hpBody()));
+        case 'POST /api/app/berichten': hpAntwoord(hpBerichten(hpBody()));
+        case 'POST /api/app/test': hpAntwoord(hpProef(hpBody()));
+        case 'POST /api/app/actief': $in = hpBody(); $d = hpActief($in);
+            hpDaarna($d, function () use ($in) { if (($in['pf'] ?? '') === 'android') hpNaarStats('/ping', ['install' => $in['wie'], 'platform' => 'android', 'versionName' => $in['versie'] ?? '', 'versionCode' => $in['build'] ?? null, 'os' => $in['os'] ?? '', 'locale' => 'nl']); });
         case 'POST /api/tel':
             $in = json_decode((string)file_get_contents('php://input', false, null, 0, 2000), true) ?: [];
             if (preg_match('/bot|crawl|spider|preview|headless/i', $_SERVER['HTTP_USER_AGENT'] ?? 'bot')) hpAntwoord(['ok' => true]);
@@ -103,6 +111,14 @@ function hpApi(string $methode, string $pad): never {
             hpAntwoord(['ok' => true]);
     }
     throw new HpFout(404, 'Onbekend adres');
+}
+function hpBody(): array { return json_decode((string)file_get_contents('php://input', false, null, 0, 20000), true) ?: []; }
+/** Eerst antwoorden, dan pas het werk dat de app niet hoeft af te wachten. */
+function hpDaarna(array $d, callable $f): never {
+    header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store');
+    echo hpJson($d);
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
+    $f(); exit;
 }
 /** Antwoordt met wat er is en ververst daarna pas de oude bronnen. */
 function hpUit(array $d, array $bronnen): never {
@@ -117,7 +133,7 @@ function hpUit(array $d, array $bronnen): never {
 function hpTelBezoek(array $in): void {
     $soort = (string)($in['s'] ?? '');
     if ($soort === 'actie') {
-        if (in_array($in['a'] ?? '', ['deel', 'route', 'bewaar', 'gps', 'bel112', 'belrws', 'zoek', 'apple'], true)) hpTel('actie', $in['a']);
+        if (in_array($in['a'] ?? '', ['deel', 'route', 'bewaar', 'gps', 'bel112', 'belrws', 'zoek', 'apple', 'apk'], true)) hpTel('actie', $in['a']);
         return;
     }
     if ($soort !== 'pagina' || !preg_match('~^/[a-z0-9,/-]{0,60}$~', (string)($in['p'] ?? ''))) return;
@@ -127,7 +143,7 @@ function hpTelBezoek(array $in): void {
         hpTel('weg', strtoupper($m[1]));
         if (isset($m[2])) hpTel('paal', strtoupper($m[1]) . ' ' . str_replace('/', ' ', trim($m[2], '/')));
         $p = isset($m[2]) ? 'Paalpagina' : 'Wegpagina';
-    } elseif (!in_array($p, ['/', '/nu', '/wegen', '/waar-ben-ik', '/privacy'], true)) return;
+    } elseif (!in_array($p, ['/', '/nu', '/wegen', '/waar-ben-ik', '/privacy', '/android'], true)) return;
     hpTel('pagina', $p);
     hpTel('apparaat', preg_match('/iphone|ipad|android|mobile/i', $_SERVER['HTTP_USER_AGENT'] ?? '') ? 'Telefoon of tablet' : 'Computer');
 }

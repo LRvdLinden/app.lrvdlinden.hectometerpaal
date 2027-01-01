@@ -34,10 +34,24 @@ Request permission: https://pixelforges.nl (contact form) or hallo@pixelforges.n
   </form>
   <div id="bord" hidden>
     <div class="rij"><h1>Hectometerpaal</h1><label>Periode <select id="dagen"><option value="7">7 dagen</option><option value="30" selected>30 dagen</option><option value="90">90 dagen</option><option value="365">1 jaar</option></select></label></div>
+    <nav class="tabs" role="tablist" aria-label="Onderdeel"><button type="button" role="tab" data-tab="site" aria-selected="true">Website</button><button type="button" role="tab" data-tab="apps">Apps</button><button type="button" role="tab" data-tab="push">Meldingen</button></nav>
+    <div data-deel="apps" hidden><section class="cijfers" id="appcijfers"></section><section class="kolommen" id="applijsten"></section></div>
+    <div data-deel="push" hidden>
+      <section class="schakel"><div><h2>Verkeersmeldingen</h2><p id="pushstaat"></p></div><button type="button" class="knop" id="pushknop"></button></section>
+      <section><h2>Bericht sturen</h2><form id="nieuws" class="nieuws">
+        <label for="n-titel">Titel</label><input id="n-titel" maxlength="60" required>
+        <label for="n-tekst">Tekst</label><textarea id="n-tekst" maxlength="400" rows="3" required></textarea>
+        <label for="n-url">Link (mag leeg)</label><input id="n-url" type="url" placeholder="https://">
+        <label for="n-pf">Aan</label><select id="n-pf"><option value="">iPhone, iPad en Android</option><option value="ios">iPhone en iPad</option><option value="android">Android</option></select>
+        <button class="knop vol">Versturen</button><p id="n-uit" role="status"></p></form></section>
+      <section><h2>Verzonden</h2><div class="tabel"><table><thead><tr><th scope="col">Wanneer</th><th scope="col">Bericht</th><th scope="col">Toestellen</th><th scope="col">Aangekomen</th><th scope="col">Mislukt</th></tr></thead><tbody id="rondes"></tbody></table></div></section>
+    </div>
+    <div data-deel="site">
     <section class="cijfers" id="cijfers"></section>
     <section><h2>Bezoekers per dag</h2><div class="grafiek" id="grafiek"></div></section>
     <section><h2>Bronnen</h2><div class="tabel"><table><thead><tr><th scope="col">Bron</th><th scope="col">Staat</th><th scope="col">Laatst opgehaald</th><th scope="col">Aantal</th><th scope="col">Duur</th></tr></thead><tbody id="bronnen"></tbody></table></div></section>
     <section class="kolommen" id="lijsten"></section>
+    </div>
   </div>
 </main>
 </body>

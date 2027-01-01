@@ -1,0 +1,80 @@
+import SwiftUI
+
+/// Vier schermen uitleg, met dezelfde weg onderaan waar je in doorrijdt.
+struct Welkom: View {
+    let klaar: () -> Void
+    @State private var nr = Self.begin
+    @State private var wegen: Set<String> = []
+    @State private var bezig = false
+    @Environment(\.accessibilityReduceMotion) private var rustig
+    private static var begin: Int {
+        #if DEBUG
+        return Int(Demo.scherm?.replacingOccurrences(of: "welkom", with: "") ?? "") ?? 0
+        #else
+        return 0
+        #endif
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            TabView(selection: $nr) {
+                blad("Weet altijd waar je staat", "Langs elke A- en N-weg staat om de 100 meter een groen bordje. Paalvinder laat zien bij welk bordje je bent, ook zonder bereik.") { Bord(bord: BordTekst(weg: "A1", zijde: 1, hm: 865, letter: "")).frame(maxWidth: 300).shadow(color: .black.opacity(0.2), radius: 12, y: 8) }.tag(0)
+                blad("Zie wat er verderop is", "Files, ongevallen, matrixborden en dichte rijstroken op de weg waar je rijdt. Op je iPhone, je Watch en in CarPlay.") { verkeer }.tag(1)
+                blad("Een seintje voor jouw wegen", "Kies de wegen die je vaak rijdt. Je kunt later ook een vast traject met dagen en tijden instellen.") { keuze }.tag(2)
+                blad("Hulp nodig? Lees het voor", "Bij pech of een ongeval staat klaar wat je tegen 112 of Rijkswaterstaat zegt. Je locatie blijft op je iPhone.") { hulp }.tag(3)
+            }.tabViewStyle(.page(indexDisplayMode: .never))
+            weg
+            VStack(spacing: 6) {
+                Button { verder() } label: { if bezig { ProgressView().tint(.white) } else { Text(knop) } }.buttonStyle(GroteKnop()).disabled(bezig)
+                Button(nr == 3 ? "Nu niet" : "Sla over") { if nr == 3 { klaar() } else { withAnimation { nr = 3 } } }.font(.body.weight(.semibold)).frame(minHeight: 44).foregroundStyle(Theme.accent)
+            }.padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 6).frame(maxWidth: 520)
+        }
+        .background(Theme.grond.ignoresSafeArea()).sensoryFeedback(.selection, trigger: nr)
+    }
+    private var knop: LocalizedStringKey { nr == 2 && !wegen.isEmpty ? "Zet meldingen aan" : nr == 3 ? "Gebruik mijn locatie" : "Verder" }
+    private func verder() {
+        switch nr {
+        case 2 where !wegen.isEmpty:
+            bezig = true
+            Task { for w in wegen.sorted() where !Staat.shared.volgt(w) { Staat.shared.regels.append(Regel(weg: w)) }; await Push.shared.zetAan(); bezig = false; withAnimation { nr = 3 } }
+        case 3: Hier.shared.vraag(); klaar()
+        default: withAnimation { nr += 1 }
+        }
+    }
+    private func blad(_ t: LocalizedStringKey, _ o: LocalizedStringKey, @ViewBuilder beeld: () -> some View) -> some View {
+        GeometryReader { g in ScrollView { VStack(spacing: 22) {
+            Spacer(minLength: 10); beeld().frame(maxWidth: .infinity); Spacer(minLength: 4)
+            VStack(spacing: 10) { Text(t).font(.bord(32, .largeTitle)).accessibilityAddTraits(.isHeader); Text(o).font(.body).foregroundStyle(Theme.grijs) }.multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 10)
+        }.padding(.horizontal, 24).frame(maxWidth: 560).frame(maxWidth: .infinity, minHeight: g.size.height) }.scrollBounceBehavior(.basedOnSize) }
+    }
+    /// De streepjes op de weg schuiven mee; het gele streepje is waar je bent.
+    private var weg: some View {
+        ZStack { Theme.asfalt; HStack(spacing: 26) { ForEach(0..<4, id: \.self) { i in RoundedRectangle(cornerRadius: 2).fill(i == nr ? Theme.geel : .white.opacity(0.75)).frame(width: i == nr ? 54 : 34, height: 6) } }.animation(rustig ? nil : .snappy, value: nr) }.frame(height: 40)
+            .overlay(alignment: .top) { Rectangle().fill(.white).frame(height: 3) }.accessibilityElement().accessibilityLabel("Scherm \(nr + 1) van 4")
+    }
+    private var verkeer: some View {
+        VStack(spacing: 12) {
+            if let p = Palen.shared.zoek("A1", 865, zijde: 1) { Lint(paal: p, verkeer: Self.voorbeeld).clipShape(RoundedRectangle(cornerRadius: 14)) }
+            HStack(spacing: 8) { Matrix(code: "r70"); Matrix(code: "r70"); Matrix(code: "pl") }.accessibilityHidden(true)
+            Kaartje { MeldingRij(m: .init(weg: "A1", z: 1, l: "", hm: 883, tot: nil, la: 0, lo: 0, plaats: "Apeldoorn", ri: "Richting Duitsland", titel: "Ongeval", soort: "ongeval", tekst: "", van: nil, eind: nil), afstand: 18, metWeg: false) }
+        }.accessibilityHidden(true)
+    }
+    static let voorbeeld: Verkeer = { var v = Verkeer(weg: "A1", op: .now); v.druk["1"] = (850...885).map { .init(hm: $0, snelheid: $0 < 867 ? 103 : $0 < 868 ? 68 : 30, aantal: 0) }; return v }()
+    private var keuze: some View {
+        LazyVGrid(columns: [.init(.adaptive(minimum: 84), spacing: 10)], spacing: 10) {
+            ForEach(["A1", "A2", "A4", "A6", "A7", "A12", "A15", "A16", "A27", "A28", "A50", "A58"], id: \.self) { w in
+                let aan = wegen.contains(w)
+                Button { if aan { wegen.remove(w) } else { wegen.insert(w) } } label: {
+                    Schild(weg: w, maat: 20).frame(maxWidth: .infinity, minHeight: 62).background(aan ? Theme.groen : Theme.vlak, in: RoundedRectangle(cornerRadius: 14)).overlay(alignment: .topTrailing) { if aan { Image(systemName: "checkmark.circle.fill").foregroundStyle(.white).padding(5) } }
+                }.buttonStyle(.plain).accessibilityLabel(w).accessibilityAddTraits(aan ? .isSelected : [])
+            }
+        }.sensoryFeedback(.selection, trigger: wegen)
+    }
+    private var hulp: some View {
+        VStack(spacing: 12) {
+            Kaartje { Text("Zeg dit aan de telefoon").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.grijs); Text("Ik ben op de A1, rechterrijbaan, hectometerpaal 86,5, richting Duitsland.").font(.kop(21, .title3)).fixedSize(horizontal: false, vertical: true) }
+            HStack(spacing: 10) { Label("112", systemImage: "phone.fill").font(.kop(19)).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 50).background(Theme.rood, in: RoundedRectangle(cornerRadius: 14)); Text("Rijkswaterstaat").font(.kop(17)).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 50).background(Theme.groen, in: RoundedRectangle(cornerRadius: 14)) }
+        }.accessibilityHidden(true)
+    }
+}

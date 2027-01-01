@@ -1,0 +1,109 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		22062E846616C88671689F04 = {isa = PBXBuildFile; fileRef = 1EDD8009256289FB8CB42CC8; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, );};};
+		879C5AD20BAB3B2CFC2575CC = {isa = PBXBuildFile; fileRef = 7304A913D79149B427C5C18D; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, );};};
+		9A0663E3A45BF75E88607408 = {isa = PBXBuildFile; fileRef = B0E61DE0CABBA8064FE03D02; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, );};};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0E9970F021847ECDDF7578E7 = {isa = PBXContainerItemProxy; containerPortal = 244210E48437B6556980A702; proxyType = 1; remoteGlobalIDString = 5A3CEFF2F9B267381CD85B61; remoteInfo = PaalvinderWatch;};
+		570A6A4E4669F9BF8778B84A = {isa = PBXContainerItemProxy; containerPortal = 244210E48437B6556980A702; proxyType = 1; remoteGlobalIDString = 126E6F53C6FDB71C3F0AAA06; remoteInfo = PaalvinderWatchWidget;};
+		9CC30D7F51C19B913D19BC57 = {isa = PBXContainerItemProxy; containerPortal = 244210E48437B6556980A702; proxyType = 1; remoteGlobalIDString = 3175B546B09331CED120F8D6; remoteInfo = PaalvinderWidget;};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2A34B084B90350E911CBF36F = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = "$(CONTENTS_FOLDER_PATH)/Watch"; dstSubfolderSpec = 16; files = (22062E846616C88671689F04, ); name = "Embed Watch Content"; runOnlyForDeploymentPostprocessing = 0;};
+		94BE6A72917FF4EB33025B44 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (879C5AD20BAB3B2CFC2575CC, ); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0;};
+		E7B189D57A8641D02E19D666 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (9A0663E3A45BF75E88607408, ); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1678478EB4F2C73099CEA9F7 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Paalvinder.app; sourceTree = BUILT_PRODUCTS_DIR;};
+		1EDD8009256289FB8CB42CC8 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PaalvinderWatch.app; sourceTree = BUILT_PRODUCTS_DIR;};
+		7304A913D79149B427C5C18D = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PaalvinderWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR;};
+		B0E61DE0CABBA8064FE03D02 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PaalvinderWidget.appex; sourceTree = BUILT_PRODUCTS_DIR;};
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		4B0F81482C654757D3EB99DD = {isa = PBXFileSystemSynchronizedRootGroup; path = Watch; sourceTree = "<group>";};
+		59F5DE531A89DEBEA2574008 = {isa = PBXFileSystemSynchronizedRootGroup; path = WatchWidget; sourceTree = "<group>";};
+		5D4300ADE914C94CD8C82F99 = {isa = PBXFileSystemSynchronizedRootGroup; path = Widget; sourceTree = "<group>";};
+		782CB4BD116F85210B7CC5C2 = {isa = PBXFileSystemSynchronizedRootGroup; path = Config; sourceTree = "<group>";};
+		8D3A01E2E2FC3E7AB6F45CAF = {isa = PBXFileSystemSynchronizedRootGroup; path = Gedeeld; sourceTree = "<group>";};
+		AA5541B3944B6A8EBB56A7F1 = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>";};
+		B577BC9D445638FE28A996A3 = {isa = PBXFileSystemSynchronizedRootGroup; path = Kern; sourceTree = "<group>";};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1509044026064D5893676BFF = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		876423F24F1F9EF661CAF178 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		A2336153A1AA6302F075DD18 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		EBFE0833CF987F7D59F55F19 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CF503F801C4355763ADD8C80 = {isa = PBXGroup; children = (1678478EB4F2C73099CEA9F7, B0E61DE0CABBA8064FE03D02, 1EDD8009256289FB8CB42CC8, 7304A913D79149B427C5C18D, ); name = Products; sourceTree = "<group>";};
+		F4263395BC3BA882733E25D6 = {isa = PBXGroup; children = (AA5541B3944B6A8EBB56A7F1, B577BC9D445638FE28A996A3, 8D3A01E2E2FC3E7AB6F45CAF, 5D4300ADE914C94CD8C82F99, 4B0F81482C654757D3EB99DD, 59F5DE531A89DEBEA2574008, 782CB4BD116F85210B7CC5C2, CF503F801C4355763ADD8C80, ); sourceTree = "<group>";};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		126E6F53C6FDB71C3F0AAA06 = {isa = PBXNativeTarget; buildConfigurationList = 72EB863195A4BC501F927729; buildPhases = (D008E7636764AAAD3E3FBFB0, 1509044026064D5893676BFF, 7C2D9AA55760AA4C1F679998, ); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (59F5DE531A89DEBEA2574008, 8D3A01E2E2FC3E7AB6F45CAF, ); name = PaalvinderWatchWidget; packageProductDependencies = (); productName = PaalvinderWatchWidget; productReference = 7304A913D79149B427C5C18D; productType = "com.apple.product-type.app-extension";};
+		3175B546B09331CED120F8D6 = {isa = PBXNativeTarget; buildConfigurationList = A66604C7335A12D3E7B504DD; buildPhases = (ACA1335440EE7FB09DED4908, 876423F24F1F9EF661CAF178, 7872A2601CCBB39395D0654B, ); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (5D4300ADE914C94CD8C82F99, 8D3A01E2E2FC3E7AB6F45CAF, ); name = PaalvinderWidget; packageProductDependencies = (); productName = PaalvinderWidget; productReference = B0E61DE0CABBA8064FE03D02; productType = "com.apple.product-type.app-extension";};
+		5A3CEFF2F9B267381CD85B61 = {isa = PBXNativeTarget; buildConfigurationList = 8C9622BC9B1D4F0AC1EB10A8; buildPhases = (4799BF8D4FA11A5B7EAE0943, A2336153A1AA6302F075DD18, 68BD33F9CD1B74376FDDC8AB, 94BE6A72917FF4EB33025B44, ); buildRules = (); dependencies = (6F02E3935DE7362814D376B4, ); fileSystemSynchronizedGroups = (4B0F81482C654757D3EB99DD, B577BC9D445638FE28A996A3, 8D3A01E2E2FC3E7AB6F45CAF, ); name = PaalvinderWatch; packageProductDependencies = (); productName = PaalvinderWatch; productReference = 1EDD8009256289FB8CB42CC8; productType = "com.apple.product-type.application";};
+		66848FD7417B321AA5FBC888 = {isa = PBXNativeTarget; buildConfigurationList = B6A9F88CC36AA47B75D2FD5E; buildPhases = (48C019A1EADF7BF800636C60, EBFE0833CF987F7D59F55F19, 793FED8F5698BB2404A1B46B, E7B189D57A8641D02E19D666, 2A34B084B90350E911CBF36F, ); buildRules = (); dependencies = (CFD6C1A5B5864FF5AFB58E85, 9B900E660F1EDB7BE4206927, ); fileSystemSynchronizedGroups = (AA5541B3944B6A8EBB56A7F1, B577BC9D445638FE28A996A3, 8D3A01E2E2FC3E7AB6F45CAF, ); name = Paalvinder; packageProductDependencies = (); productName = Paalvinder; productReference = 1678478EB4F2C73099CEA9F7; productType = "com.apple.product-type.application";};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		244210E48437B6556980A702 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = {66848FD7417B321AA5FBC888 = {CreatedOnToolsVersion = 16.0;}; 3175B546B09331CED120F8D6 = {CreatedOnToolsVersion = 16.0;}; 5A3CEFF2F9B267381CD85B61 = {CreatedOnToolsVersion = 16.0;}; 126E6F53C6FDB71C3F0AAA06 = {CreatedOnToolsVersion = 16.0;};};}; buildConfigurationList = 2F3E2D76751F903E3F492183; developmentRegion = nl; hasScannedForEncodings = 0; knownRegions = (nl, Base, ); mainGroup = F4263395BC3BA882733E25D6; minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = CF503F801C4355763ADD8C80; projectDirPath = ""; projectRoot = ""; targets = (66848FD7417B321AA5FBC888, 3175B546B09331CED120F8D6, 5A3CEFF2F9B267381CD85B61, 126E6F53C6FDB71C3F0AAA06, );};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		68BD33F9CD1B74376FDDC8AB = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		7872A2601CCBB39395D0654B = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		793FED8F5698BB2404A1B46B = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		7C2D9AA55760AA4C1F679998 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4799BF8D4FA11A5B7EAE0943 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		48C019A1EADF7BF800636C60 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		ACA1335440EE7FB09DED4908 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		D008E7636764AAAD3E3FBFB0 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6F02E3935DE7362814D376B4 = {isa = PBXTargetDependency; target = 126E6F53C6FDB71C3F0AAA06; targetProxy = 570A6A4E4669F9BF8778B84A;};
+		9B900E660F1EDB7BE4206927 = {isa = PBXTargetDependency; target = 5A3CEFF2F9B267381CD85B61; targetProxy = 0E9970F021847ECDDF7578E7;};
+		CFD6C1A5B5864FF5AFB58E85 = {isa = PBXTargetDependency; target = 3175B546B09331CED120F8D6; targetProxy = 9CC30D7F51C19B913D19BC57;};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		02D550E8F5EFAD23E22E1F33 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = EU3UY476T6; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; PRODUCT_BUNDLE_IDENTIFIER = app.lrvdlinden.hectometerpaal.watchkitapp; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/Watch-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/Watch.entitlements; INFOPLIST_KEY_CFBundleDisplayName = Paalvinder; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation"; INFOPLIST_KEY_NSHumanReadableCopyright = "© 2027 PixelForges"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", ); TARGETED_DEVICE_FAMILY = 4; SDKROOT = watchos; SKIP_INSTALL = YES; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";}; name = Debug;};
+		25A194E6E56F697002BA4D97 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = EU3UY476T6; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; PRODUCT_BUNDLE_IDENTIFIER = app.lrvdlinden.hectometerpaal; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/App-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/App.entitlements; INFOPLIST_KEY_CFBundleDisplayName = Paalvinder; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation"; INFOPLIST_KEY_NSHumanReadableCopyright = "© 2027 PixelForges"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", ); TARGETED_DEVICE_FAMILY = "1,2"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; ENABLE_PREVIEWS = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown"; SUPPORTS_MACCATALYST = NO;}; name = Debug;};
+		29475E5DEA1349C29FCFBAA5 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = EU3UY476T6; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; PRODUCT_BUNDLE_IDENTIFIER = app.lrvdlinden.hectometerpaal.watchkitapp.widget; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/WatchWidget-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/WatchWidget.entitlements; INFOPLIST_KEY_CFBundleDisplayName = Paalvinder; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation"; INFOPLIST_KEY_NSHumanReadableCopyright = "© 2027 PixelForges"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); TARGETED_DEVICE_FAMILY = 4; SDKROOT = watchos; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES;}; name = Debug;};
+		2EF8136A55946DDA58F64BFB = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = EU3UY476T6; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; PRODUCT_BUNDLE_IDENTIFIER = app.lrvdlinden.hectometerpaal.widget; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/Widget-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/Widget.entitlements; INFOPLIST_KEY_CFBundleDisplayName = Paalvinder; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation"; INFOPLIST_KEY_NSHumanReadableCopyright = "© 2027 PixelForges"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); TARGETED_DEVICE_FAMILY = "1,2"; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; SUPPORTS_MACCATALYST = NO;}; name = Debug;};
+		3D8D77C4200D0298341F968B = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; COPY_PHASE_STRIP = NO; ENABLE_STRICT_OBJC_MSGSEND = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_NO_COMMON_BLOCKS = YES; LOCALIZATION_PREFERS_STRING_CATALOGS = YES; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; WATCHOS_DEPLOYMENT_TARGET = 10.0; SDKROOT = iphoneos; DEVELOPMENT_TEAM = EU3UY476T6; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_OPTIMIZATION_LEVEL = 0; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; name = Debug;};
+		96A77D206A6EFE23BD0C6124 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; COPY_PHASE_STRIP = NO; ENABLE_STRICT_OBJC_MSGSEND = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_NO_COMMON_BLOCKS = YES; LOCALIZATION_PREFERS_STRING_CATALOGS = YES; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; WATCHOS_DEPLOYMENT_TARGET = 10.0; SDKROOT = iphoneos; DEVELOPMENT_TEAM = EU3UY476T6; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ENABLE_NS_ASSERTIONS = NO; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES;}; name = Release;};
+		A126E31198D8D54030E4805D = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = EU3UY476T6; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; PRODUCT_BUNDLE_IDENTIFIER = app.lrvdlinden.hectometerpaal.watchkitapp.widget; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/WatchWidget-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/WatchWidget.entitlements; INFOPLIST_KEY_CFBundleDisplayName = Paalvinder; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation"; INFOPLIST_KEY_NSHumanReadableCopyright = "© 2027 PixelForges"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); TARGETED_DEVICE_FAMILY = 4; SDKROOT = watchos; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES;}; name = Release;};
+		C75BFC38A5A5B806ED9E01C2 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = EU3UY476T6; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; PRODUCT_BUNDLE_IDENTIFIER = app.lrvdlinden.hectometerpaal; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/App-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/App.entitlements; INFOPLIST_KEY_CFBundleDisplayName = Paalvinder; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation"; INFOPLIST_KEY_NSHumanReadableCopyright = "© 2027 PixelForges"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", ); TARGETED_DEVICE_FAMILY = "1,2"; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; ENABLE_PREVIEWS = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown"; SUPPORTS_MACCATALYST = NO;}; name = Release;};
+		C920C003E56480424A3A82BE = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = EU3UY476T6; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; PRODUCT_BUNDLE_IDENTIFIER = app.lrvdlinden.hectometerpaal.watchkitapp; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/Watch-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/Watch.entitlements; INFOPLIST_KEY_CFBundleDisplayName = Paalvinder; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation"; INFOPLIST_KEY_NSHumanReadableCopyright = "© 2027 PixelForges"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", ); TARGETED_DEVICE_FAMILY = 4; SDKROOT = watchos; SKIP_INSTALL = YES; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";}; name = Release;};
+		F924401A2B09F59328762B42 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = EU3UY476T6; MARKETING_VERSION = 1.0.0; CURRENT_PROJECT_VERSION = 1; PRODUCT_BUNDLE_IDENTIFIER = app.lrvdlinden.hectometerpaal.widget; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/Widget-Info.plist"; CODE_SIGN_ENTITLEMENTS = Config/Widget.entitlements; INFOPLIST_KEY_CFBundleDisplayName = Paalvinder; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation"; INFOPLIST_KEY_NSHumanReadableCopyright = "© 2027 PixelForges"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); TARGETED_DEVICE_FAMILY = "1,2"; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; SUPPORTS_MACCATALYST = NO;}; name = Release;};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2F3E2D76751F903E3F492183 = {isa = XCConfigurationList; buildConfigurations = (3D8D77C4200D0298341F968B, 96A77D206A6EFE23BD0C6124, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		72EB863195A4BC501F927729 = {isa = XCConfigurationList; buildConfigurations = (29475E5DEA1349C29FCFBAA5, A126E31198D8D54030E4805D, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		8C9622BC9B1D4F0AC1EB10A8 = {isa = XCConfigurationList; buildConfigurations = (02D550E8F5EFAD23E22E1F33, C920C003E56480424A3A82BE, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		A66604C7335A12D3E7B504DD = {isa = XCConfigurationList; buildConfigurations = (2EF8136A55946DDA58F64BFB, F924401A2B09F59328762B42, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		B6A9F88CC36AA47B75D2FD5E = {isa = XCConfigurationList; buildConfigurations = (25A194E6E56F697002BA4D97, C75BFC38A5A5B806ED9E01C2, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+/* End XCConfigurationList section */
+	};
+	rootObject = 244210E48437B6556980A702;
+}

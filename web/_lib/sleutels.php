@@ -18,7 +18,7 @@ const HP_OIDC = 'https://token.actions.githubusercontent.com';
 const HP_AUDIENCE = HP_SITE . '/beheer';
 const HP_REPO = 'LRvdLinden/app.lrvdlinden.hectometerpaal';
 const HP_SECRETS_REPO = 'LRvdLinden/app.lrvdlinden.secrets';
-const HP_SLEUTELS = ['BEHEER_USER', 'BEHEER_PASSWORD', 'TEAM_ID', 'MAPKITJS_KEY_ID', 'MAPKITJS_P8_CERT'];
+const HP_SLEUTELS = ['BEHEER_USER', 'BEHEER_PASSWORD', 'TEAM_ID', 'MAPKITJS_KEY_ID', 'MAPKITJS_P8_CERT', 'APN_KEY_ID', 'APN_P8_CERT'];
 
 function hpB64(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); }
 function hpB64Uit(string $s): string { return (string)base64_decode(strtr($s, '-_', '+/') . str_repeat('=', (4 - strlen($s) % 4) % 4), true); }
@@ -114,6 +114,11 @@ function hpSessie(): void {
     session_set_cookie_params(['lifetime' => 0, 'path' => '/beheer', 'secure' => $veilig, 'httponly' => true, 'samesite' => 'Strict']);
     session_start();
 }
+function hpAppToken(int $eind): string { return "hp.$eind." . hash_hmac('sha256', "beheer|$eind", hash('sha256', hpInstelling('BEHEER_USER') . '|' . hpInstelling('BEHEER_PASSWORD'))); }
+function hpAppIngelogd(): bool {
+    $a = (string)($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
+    return preg_match('/^Bearer (hp\.(\d{10})\.[0-9a-f]{64})$/', $a, $m) && (int)$m[2] > time() && hpInstelling('BEHEER_PASSWORD') !== '' && hash_equals(hpAppToken((int)$m[2]), $m[1]);
+}
 function hpBeheer(string $route): never {
     hpSessie();
     $in = json_decode((string)file_get_contents('php://input'), true) ?: [];
@@ -128,12 +133,16 @@ function hpBeheer(string $route): never {
             $db->prepare('INSERT INTO poging VALUES (?,?)')->execute([$ip, time()]);
             throw new HpFout(401, 'Gebruikersnaam of wachtwoord klopt niet.');
         }
+        // LRbeheer krijgt een token van 30 dagen; het vervalt ook als het wachtwoord wijzigt
+        if (!empty($in['app'])) { $eind = time() + 30 * 86400; session_destroy(); hpAntwoord(['ok' => true, 'token' => hpAppToken($eind), 'verloopt' => $eind]); }
         session_regenerate_id(true); $_SESSION['ok'] = true;
         hpAntwoord(['ok' => true]);
     }
-    if (empty($_SESSION['ok'])) throw new HpFout(401, 'Niet ingelogd');
+    if (empty($_SESSION['ok']) && !hpAppIngelogd()) throw new HpFout(401, 'Niet ingelogd');
     if ($route === 'POST /logout') { $_SESSION = []; session_destroy(); hpAntwoord(['ok' => true]); }
     session_write_close();
+    if ($route === 'POST /nieuws') hpAntwoord(hpNieuws($in));
+    if ($route === 'POST /push') { hpKvZet('push_uit', empty($in['aan']) ? '1' : '0'); $route = 'GET /stand'; }
     if ($route === 'POST /ververs') { foreach (array_keys(HP_BRON) as $n) hpVervers($n, true); $route = 'GET /stand'; }
     if ($route !== 'GET /stand') throw new HpFout(404, 'Onbekend');
     $dagen = max(7, min(365, (int)($_GET['dagen'] ?? 30)));
@@ -153,5 +162,5 @@ function hpBeheer(string $route): never {
     $bron = [];
     foreach (HP_BRON as $n => $sec) $bron[$n] = hpLees(hpCache('status-' . $n));
     hpAntwoord(['dagen' => $per, 'paginas' => $lijst('pagina'), 'wegen' => $lijst('weg'), 'palen' => $lijst('paal'), 'acties' => $lijst('actie'), 'apparaat' => $lijst('apparaat'),
-        'bronnen' => $bron, 'data' => hpLees(HP_WEB . '/data/versie.json'), 'apple' => hpAppleKlaar(), 'nu' => time()]);
+        'bronnen' => $bron, 'data' => hpLees(HP_WEB . '/data/versie.json'), 'apple' => hpAppleKlaar(), 'nu' => time(), 'app' => hpAppStand()]);
 }
