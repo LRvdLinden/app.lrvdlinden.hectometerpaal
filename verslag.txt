@@ -1,0 +1,75 @@
+== Runtimes ==
+iOS 18.5 (18.5 - 22F77) - com.apple.CoreSimulator.SimRuntime.iOS-18-5
+iOS 18.6 (18.6 - 22G86) - com.apple.CoreSimulator.SimRuntime.iOS-18-6
+iOS 26.0 (26.0.1 - 23A8464) - com.apple.CoreSimulator.SimRuntime.iOS-26-0
+iOS 26.1 (26.1 - 23B86) - com.apple.CoreSimulator.SimRuntime.iOS-26-1
+iOS 26.2 (26.2 - 23C54) - com.apple.CoreSimulator.SimRuntime.iOS-26-2
+tvOS 18.5 (18.5 - 22L572) - com.apple.CoreSimulator.SimRuntime.tvOS-18-5
+tvOS 26.1 (26.1 - 23J579) - com.apple.CoreSimulator.SimRuntime.tvOS-26-1
+tvOS 26.2 (26.2 - 23K51) - com.apple.CoreSimulator.SimRuntime.tvOS-26-2
+watchOS 11.5 (11.5 - 22T572) - com.apple.CoreSimulator.SimRuntime.watchOS-11-5
+watchOS 26.1 (26.1 - 23S36) - com.apple.CoreSimulator.SimRuntime.watchOS-26-1
+watchOS 26.2 (26.2 - 23S303) - com.apple.CoreSimulator.SimRuntime.watchOS-26-2
+visionOS 2.3 (2.3 - 22N895) - com.apple.CoreSimulator.SimRuntime.xrOS-2-3
+visionOS 2.4 (2.4 - 22O237) - com.apple.CoreSimulator.SimRuntime.xrOS-2-4
+visionOS 2.5 (2.5 - 22O473) - com.apple.CoreSimulator.SimRuntime.xrOS-2-5
+visionOS 26.1 (26.1 - 23N47) - com.apple.CoreSimulator.SimRuntime.xrOS-26-1
+visionOS 26.2 (26.2 - 23N301) - com.apple.CoreSimulator.SimRuntime.xrOS-26-2
+iphone-6.3 nu light: draait
+iphone-6.3 paal light: draait
+iphone-6.3 kaart light: draait
+iphone-6.3 meldingen light: draait
+iphone-6.3 regels light: draait
+iphone-6.3 hulp light: draait
+iphone-6.3 nu+donker dark: draait
+iphone-6.1 nu light: draait
+iphone-6.1 paal light: draait
+iphone-6.1 kaart light: draait
+iphone-6.1 meldingen light: draait
+iphone-6.1 regels light: draait
+iphone-6.1 hulp light: draait
+iphone-6.1 nu+donker dark: draait
+ipad-13 nu light: draait
+ipad-13 paal light: draait
+ipad-13 kaart light: draait
+ipad-13 meldingen light: draait
+ipad-13 regels light: draait
+ipad-13 hulp light: draait
+ipad-13 nu+donker dark: draait
+watch nu light: draait
+watch straks light: draait
+watch hulp light: draait
+watch los light: draait
+watch-ultra nu light: draait
+watch-ultra straks light: draait
+watch-ultra hulp light: draait
+watch-ultra los light: draait
+uit/ipad-13/hulp-light.png 2064 2752
+uit/ipad-13/kaart-light.png 2064 2752
+uit/ipad-13/meldingen-light.png 2064 2752
+uit/ipad-13/nu-light.png 2064 2752
+uit/ipad-13/nu+donker-dark.png 2064 2752
+uit/ipad-13/paal-light.png 2064 2752
+uit/ipad-13/regels-light.png 2064 2752
+uit/iphone-6.1/hulp-light.png 1179 2556
+uit/iphone-6.1/kaart-light.png 1179 2556
+uit/iphone-6.1/meldingen-light.png 1179 2556
+uit/iphone-6.1/nu-light.png 1179 2556
+uit/iphone-6.1/nu+donker-dark.png 1179 2556
+uit/iphone-6.1/paal-light.png 1179 2556
+uit/iphone-6.1/regels-light.png 1179 2556
+uit/iphone-6.3/hulp-light.png 1206 2622
+uit/iphone-6.3/kaart-light.png 1206 2622
+uit/iphone-6.3/meldingen-light.png 1206 2622
+uit/iphone-6.3/nu-light.png 1206 2622
+uit/iphone-6.3/nu+donker-dark.png 1206 2622
+uit/iphone-6.3/paal-light.png 1206 2622
+uit/iphone-6.3/regels-light.png 1206 2622
+uit/watch-ultra/hulp-light.png 410 502
+uit/watch-ultra/los-light.png 410 502
+uit/watch-ultra/nu-light.png 410 502
+uit/watch-ultra/straks-light.png 410 502
+uit/watch/hulp-light.png 416 496
+uit/watch/los-light.png 416 496
+uit/watch/nu-light.png 416 496
+uit/watch/straks-light.png 416 496
