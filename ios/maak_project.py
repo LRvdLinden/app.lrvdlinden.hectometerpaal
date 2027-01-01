@@ -1,4 +1,14 @@
 #!/usr/bin/env python3
+# © 2027 PixelForges. Alle rechten voorbehouden.
+# Deze code (geheel of gedeeltelijk) is eigendom van PixelForges en mag niet
+# worden gekopieerd, hergebruikt, aangepast of verspreid zonder voorafgaande
+# schriftelijke toestemming.
+# Toestemming aanvragen: https://pixelforges.nl (contactformulier) of hallo@pixelforges.nl
+#
+# © 2027 PixelForges. All rights reserved.
+# This code (in whole or in part) is the property of PixelForges and may not be
+# copied, reused, modified or distributed without prior written permission.
+# Request permission: https://pixelforges.nl (contact form) or hallo@pixelforges.nl
 """Maakt Paalvinder.xcodeproj. Versie en build staan hieronder en gelden voor alle targets.  python3 maak_project.py
 De mappen App, Kern, Gedeeld, Widget, Watch en WatchWidget zijn gesynchroniseerd (Xcode 16+): nieuwe bestanden komen vanzelf in het project."""
 import hashlib, pathlib

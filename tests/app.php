@@ -1,4 +1,16 @@
 <?php
+/*
+ * © 2027 PixelForges. Alle rechten voorbehouden.
+ * Deze code (geheel of gedeeltelijk) is eigendom van PixelForges en mag niet
+ * worden gekopieerd, hergebruikt, aangepast of verspreid zonder voorafgaande
+ * schriftelijke toestemming.
+ * Toestemming aanvragen: https://pixelforges.nl (contactformulier) of hallo@pixelforges.nl
+ *
+ * © 2027 PixelForges. All rights reserved.
+ * This code (in whole or in part) is the property of PixelForges and may not be
+ * copied, reused, modified or distributed without prior written permission.
+ * Request permission: https://pixelforges.nl (contact form) or hallo@pixelforges.nl
+ */
 // Test de serverkant van de apps in een tijdelijke kopie, zonder netwerk.   php tests/app.php
 declare(strict_types=1);
 date_default_timezone_set('Europe/Amsterdam');

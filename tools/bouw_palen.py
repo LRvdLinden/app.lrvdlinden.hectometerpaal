@@ -1,4 +1,14 @@
 #!/usr/bin/env python3
+# © 2027 PixelForges. Alle rechten voorbehouden.
+# Deze code (geheel of gedeeltelijk) is eigendom van PixelForges en mag niet
+# worden gekopieerd, hergebruikt, aangepast of verspreid zonder voorafgaande
+# schriftelijke toestemming.
+# Toestemming aanvragen: https://pixelforges.nl (contactformulier) of hallo@pixelforges.nl
+#
+# © 2027 PixelForges. All rights reserved.
+# This code (in whole or in part) is the property of PixelForges and may not be
+# copied, reused, modified or distributed without prior written permission.
+# Request permission: https://pixelforges.nl (contact form) or hallo@pixelforges.nl
 """Maakt palen.bin voor de apps uit web/data, zodat ze zonder internet weten bij welke paal je staat.   python3 tools/bouw_palen.py
 Indeling (little endian): "HMP1", u32 lengte van de JSON-kop, de kop, opgevuld tot een veelvoud van 4, daarna per kolom alle palen:
 i32 lat*1e5, i32 lon*1e5, u16 hectometer, u16 plaats, u16 gemeente, u8 kant (zijde + 3 * letter, a = 1), u8 beheerder, u8 dag, u8 nacht.

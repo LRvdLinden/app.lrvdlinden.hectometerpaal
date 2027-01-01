@@ -109,7 +109,8 @@ function hpBord(string $weg, int $hm, int $z, string $l, string $klas = ''): str
 
 function hpHome(): void {
     hpKop('Hectometerpaal zoeken op de kaart | Hectometerpaal', 'Vind elke hectometerpaal langs de A- en N-wegen. Met kaart, verkeersdrukte, matrixborden, maximumsnelheid en de paal waar je nu staat.', '/', 'home', ld: [
-        ['@type' => 'WebSite', 'name' => 'Hectometerpaal', 'url' => HP_SITE . '/', 'inLanguage' => 'nl', 'publisher' => ['@type' => 'Person', 'name' => 'LRvdLinden', 'url' => 'https://lrvdlinden.app']]]); ?>
+        ['@type' => 'WebSite', 'name' => 'Hectometerpaal', 'url' => HP_SITE . '/', 'inLanguage' => 'nl', 'publisher' => ['@type' => 'Person', 'name' => 'LRvdLinden', 'url' => 'https://lrvdlinden.app']],
+        ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($x) => ['@type' => 'Question', 'name' => $x[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $x[1]]], hpVragen())]]); ?>
 <div class="podium" id="podium">
   <div class="kaart" id="kaart" aria-label="Kaart met hectometerpalen"></div>
   <main id="inhoud" class="kolom">
@@ -160,7 +161,7 @@ function hpHome(): void {
   <section class="app" id="app">
     <div class="apptekst"><h2>Neem de palen mee onderweg</h2>
       <p>Paalvinder is de app bij deze site. Hij laat zien bij welke paal je bent, ook zonder bereik, en geeft een seintje bij een ongeval, file of afsluiting op jouw wegen.</p>
-      <p>Gratis voor iPhone, iPad, Apple Watch, CarPlay, Android en Android Auto.</p><?= hpWinkels() ?></div>
+      <p>Gratis voor Android, ook met Android Auto. De versie voor iPhone, iPad en Apple Watch komt eraan.</p><?= hpWinkels() ?></div>
     <img class="toestel" src="<?= hpV('/assets/app/nu.webp') ?>" width="600" height="1299" loading="lazy" alt="Paalvinder toont bord A1 Re 86,5 bij Lieren, met de weg en de verkeersdrukte eronder">
   </section>
   <section class="twee midden" id="uitleg">
@@ -171,8 +172,22 @@ function hpHome(): void {
       <dt>86,5</dt><dd>De afstand in kilometers. Elke 100 meter staat een nieuw bordje.</dd>
       <dt>b</dt><dd>Een letter betekent dat je op een op- of afrit, verbindingsweg of parallelbaan staat.</dd></dl></div>
   </section>
+  <section class="vragen" id="vragen"><h2>Veelgestelde vragen</h2>
+    <?php foreach (hpVragen() as [$v, $a]) { ?><details><summary><?= h($v) ?></summary><p><?= h($a) ?></p></details>
+    <?php } ?></section>
 </div>
 <?php hpVoet(); }
+
+/** Vragen op de homepage; dezelfde tekst gaat als FAQPage naar zoekmachines. */
+function hpVragen(): array {
+    return [
+        ['Wat is een hectometerpaal?', 'Een bordje langs de weg dat elke 100 meter laat zien waar je bent. Erop staan het wegnummer, de rijbaan en de afstand in kilometers, bijvoorbeeld A1 Re 86,5.'],
+        ['Hoe weet ik bij welke hectometerpaal ik sta?', 'Kijk op het dichtstbijzijnde bordje. Zie je er geen, open dan Waar ben ik op deze site of de app Paalvinder en geef toestemming voor je locatie.'],
+        ['Wat zeg ik tegen 112 als ik langs de snelweg sta?', 'Noem de weg, de rijbaan en het getal op het bordje. Bijvoorbeeld: ik sta op de A1, rechterrijbaan, bij hectometerpaal 86,5.'],
+        ['Hebben provinciale wegen ook hectometerpalen?', 'Ja. Deze site heeft de palen van A-wegen, N-wegen van het Rijk en provinciale wegen. Verkeersdrukte en matrixborden zijn er alleen op rijkswegen.'],
+        ['Waar komen de gegevens vandaan?', 'De palen, wegen en maximumsnelheden komen van Rijkswaterstaat. Files, matrixborden en meldingen zijn open data van NDW.'],
+    ];
+}
 
 function hpPaalPagina(array $w, array $r): void {
     [$z, $l, $hm] = $r; $naam = hpNaam($w['weg'], $hm, $z, $l); $plaats = $w['pl'][$r[5]]; $gem = $w['gm'][$r[6]];
@@ -242,7 +257,7 @@ function hpWegenPagina(): void {
     $g = [];
     foreach (hpWegen() as $w) $g[$w[0][0] === 'A' ? 'Snelwegen' : ($w[0][0] === 'N' ? ($w[3] === 'Rijkswegen' ? 'N-wegen van het Rijk' : $w[3]) : 'Stadsroutes en overige')][] = $w[0];
     $eerst = ['Snelwegen', 'N-wegen van het Rijk']; $n = array_diff(array_keys($g), [...$eerst, 'Stadsroutes en overige']); sort($n);
-    hpKop('Alle A-wegen en N-wegen met hectometerpalen | Hectometerpaal', 'Kies uit ' . count(hpWegen()) . ' wegen en bekijk alle hectometerpalen: snelwegen, N-wegen van het Rijk en provinciale wegen per provincie.', '/wegen', 'wegen'); ?>
+    hpKop('Alle A-wegen en N-wegen met hectometerpalen | Hectometerpaal', 'Kies uit ' . count(hpWegen()) . ' wegen en bekijk alle hectometerpalen: snelwegen, N-wegen van het Rijk en provinciale wegen per provincie.', '/wegen', 'wegen', '/og/wegen.png', 'Kies een weg: alle A-wegen en N-wegen met hectometerpalen'); ?>
 <main id="inhoud" class="inhoud">
   <h1>Alle wegen</h1>
 <?php foreach ([...$eerst, ...$n, 'Stadsroutes en overige'] as $k) if (isset($g[$k])) { ?>
@@ -283,7 +298,7 @@ function hpWaar(): void {
 
 /** De twee winkelknoppen. De App Store-knop is de officiële Nederlandse van Apple. */
 function hpWinkels(): string {
-    return '<div class="winkels"><span class="winkel" role="img" aria-label="App Store: binnenkort"><img src="/assets/app-store-nl.svg" height="55" alt=""><span class="binnenkort">Binnenkort</span></span>'
+    return '<div class="winkels"><span class="winkel" role="img" aria-label="App Store: binnenkort"><img src="/assets/app-store-nl.svg" width="165" height="55" alt=""><span class="binnenkort">Binnenkort</span></span>'
         . '<a class="winkel" href="/android" aria-label="Download voor Android (APK)"><img src="/assets/android-knop.svg" width="164" height="55" alt=""></a></div>';
 }
 function hpAndroid(): void {
