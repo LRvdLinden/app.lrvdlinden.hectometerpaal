@@ -104,7 +104,7 @@ body[data-pagina=paal] .kop{position:static;border-bottom:2px solid var(--lijn);
 /* paal */
 .blad{display:flex;align-items:stretch}.info{flex:0 1 620px;min-width:0;padding:22px 48px 56px;display:flex;flex-direction:column;gap:28px}.info h2{font-size:23px;letter-spacing:0;margin-bottom:10px}
 .blad .kaartvak{flex:1 1 560px;min-width:0;position:relative}.blad .kaartvak .kaart{position:sticky;top:0;height:min(100vh,1200px)}
-.kruimel{display:flex;gap:8px 22px;flex-wrap:wrap;font-weight:600;font-size:16px}.kruimel a{padding:6px 0}
+.kruimel{display:flex;gap:8px 22px;flex-wrap:wrap;font-weight:600;font-size:16px}.kruimel>*{padding:6px 0}
 .titel{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center}.titel h1{font-size:16px;letter-spacing:0}.titel .bij{font-size:26px;margin-bottom:4px}.titel .coord{margin-top:6px}
 .knoppen{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.route{position:relative}.route summary{list-style:none;width:100%}.route summary::-webkit-details-marker{display:none}.route div{position:absolute;z-index:8;left:0;top:58px;min-width:200px;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(20,30,26,.28);overflow:hidden}.route div a{display:block;padding:14px 16px 10px;color:var(--inkt);font-weight:600;text-decoration:none}.route div a:hover{background:var(--vlak)}
 .buren{display:flex;justify-content:space-between;gap:10px}.buren a{display:flex;gap:8px;align-items:baseline;font-weight:800;font-size:20px;text-decoration:none;padding:10px 16px 6px;border-radius:10px;background:var(--vlak);color:var(--inkt)}.buren a:hover{background:var(--lijn)}.buren a span{font-weight:400;font-size:16px}
