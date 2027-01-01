@@ -39,6 +39,7 @@ struct Hoofd: View {
                 MeldingenScherm().tabItem { Label("Meldingen", systemImage: "bell.fill") }.tag(Tab.meldingen)
                 Instellingen().tabItem { Label("Instellingen", systemImage: "gearshape.fill") }.tag(Tab.instellingen)
             }
+            .glazenBalk()
             .sensoryFeedback(.selection, trigger: staat.tab)
             if welkom { Welkom { withAnimation(.easeOut(duration: 0.35)) { klaar = true }; Hier.shared.start("app") }.transition(.opacity).zIndex(2) }
             if splash { Splash().transition(.opacity).zIndex(3) }

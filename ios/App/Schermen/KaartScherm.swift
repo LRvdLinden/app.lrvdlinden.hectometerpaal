@@ -39,13 +39,13 @@ struct KaartScherm: View {
                 knop("Mijn plek", "location.fill") { if hier.mag { withAnimation { stand = .userLocation(fallback: .automatic) } } else { hier.vraag(); hier.start("app") } }
             }.padding(.trailing, 14).padding(.bottom, 26)
         }
-        .overlay(alignment: .bottomLeading) { if let g = gebied, g.span.latitudeDelta > 0.5 { Text("Zoom in om palen te zien").font(.subheadline.weight(.semibold)).padding(.horizontal, 14).padding(.vertical, 9).background(.regularMaterial, in: Capsule()).padding(14).padding(.bottom, 14) } }
+        .overlay(alignment: .bottomLeading) { if let g = gebied, g.span.latitudeDelta > 0.5 { Text("Zoom in om palen te zien").font(.subheadline.weight(.semibold)).padding(.horizontal, 14).padding(.vertical, 9).glas(Capsule()).padding(14).padding(.bottom, 14) } }
         .task { if eerste { eerste = false; if let p = hier.plek { ga(p, 0.02) } }; await staat.laadMeldingen() }
         .onChange(of: staat.naar) { if let p = staat.naar { ga(p.plek, 0.012); staat.naar = nil } }
         .onChange(of: vraag) { treffers = Palen.shared.zoek(vraag) }
     }
 
-    private func knop(_ t: LocalizedStringKey, _ i: String, _ f: @escaping () -> Void) -> some View { Button(action: f) { Image(systemName: i).font(.title3).frame(width: 48, height: 48).background(.regularMaterial, in: Circle()).overlay(Circle().strokeBorder(.primary.opacity(0.1))) }.accessibilityLabel(t) }
+    private func knop(_ t: LocalizedStringKey, _ i: String, _ f: @escaping () -> Void) -> some View { Button(action: f) { Image(systemName: i).font(.title3).frame(width: 48, height: 48).contentShape(Circle()).glas(Circle(), tikbaar: true) }.accessibilityLabel(t) }
     private func vers(_ r: MKCoordinateRegion) {
         guard r.span.latitudeDelta < 0.5 else { palen = []; return }
         palen = Palen.shared.inVak(r.center.latitude - r.span.latitudeDelta / 2, r.center.longitude - r.span.longitudeDelta / 2, r.center.latitude + r.span.latitudeDelta / 2, r.center.longitude + r.span.longitudeDelta / 2, max: 60)
@@ -66,7 +66,7 @@ struct KaartScherm: View {
                 else if !staat.bewaard.isEmpty { Divider(); ForEach(staat.bewaard.prefix(4), id: \.self) { b in if let p = Palen.shared.zoek(b) { Button { kies(.paal(p)) } label: { rij(.paal(p), bewaard: true) }.buttonStyle(.plain); Divider().padding(.leading, 14) } } }
             }
         }
-        .background(Theme.vlak, in: RoundedRectangle(cornerRadius: 16, style: .continuous)).shadow(color: .black.opacity(0.14), radius: 10, y: 3)
+        .glas(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .padding(.horizontal, 14).padding(.top, 8).frame(maxWidth: 560).frame(maxWidth: .infinity)
     }
     private func rij(_ t: Palen.Treffer, bewaard: Bool = false) -> some View {

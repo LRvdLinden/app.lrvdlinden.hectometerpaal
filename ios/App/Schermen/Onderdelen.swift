@@ -132,3 +132,13 @@ struct VerkeerKaart: View {
         }
     }
 }
+
+extension View {
+    /// De tabbalk van Apple is vanaf iOS 26 van Liquid Glass. Bij het scrollen klapt hij in, zodat er meer in beeld past.
+    @ViewBuilder func glazenBalk() -> some View { if #available(iOS 26.0, *) { tabBarMinimizeBehavior(.onScrollDown) } else { self } }
+    /// Zwevende onderdelen boven de kaart: echt glas vanaf iOS 26, matglas daarvoor.
+    @ViewBuilder func glas(_ vorm: some Shape, tikbaar: Bool = false) -> some View {
+        if #available(iOS 26.0, *) { glassEffect(tikbaar ? .regular.interactive() : .regular, in: vorm) }
+        else { background(.regularMaterial, in: vorm).overlay(vorm.stroke(.primary.opacity(0.1), lineWidth: 1)).shadow(color: .black.opacity(0.14), radius: 10, y: 3) }
+    }
+}
