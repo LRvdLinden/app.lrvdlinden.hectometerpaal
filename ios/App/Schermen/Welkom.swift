@@ -34,7 +34,7 @@ struct Welkom: View {
                 blad("Zie wat er verderop is", "Files, ongevallen, matrixborden en dichte rijstroken op de weg waar je rijdt. Op je iPhone en je Apple Watch.") { verkeer }.tag(1)
                 blad("Welke wegen rijd je vaak?", "Kies ze hier. Je kunt later ook een vast traject met dagen en tijden instellen.") { keuze }.tag(2)
                 blad("Mogen we je een seintje geven?", wegen.isEmpty ? "Je hoort het als er een nieuwe versie of nieuws over Paalvinder is. Volg je later een weg, dan ook bij een ongeval, file of afsluiting." : "Je hoort het bij een ongeval, file of afsluiting op \(gekozen), en als er een nieuwe versie is.") { seintjes }.tag(3)
-                blad("Hulp nodig? Lees het voor", "Bij pech of een ongeval staat klaar wat je tegen 112 of Rijkswaterstaat zegt. Je locatie blijft op je iPhone.") { hulp }.tag(4)
+                blad("Hulp nodig? Lees het voor", "Bij pech of een ongeval staat klaar wat je tegen 112 of Rijkswaterstaat zegt. Je locatie blijft op je toestel.") { hulp }.tag(4)
             }.tabViewStyle(.page(indexDisplayMode: .never))
             weg
             VStack(spacing: 6) {

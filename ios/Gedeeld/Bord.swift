@@ -44,7 +44,7 @@ struct Bord: View {
                 }
                 Spacer(minLength: 0)
                 Text(toon).font(.bordVast(b * (toon.count > 4 ? 0.3 : 0.36))).tracking(-b * 0.008).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
-                    .contentTransition(.numericText()).frame(maxWidth: .infinity).offset(y: b * (bord == nil ? 0.03 : 0.045))
+                    .contentTransition(.numericText()).frame(maxWidth: .infinity).offset(y: b * (bord == nil ? 0.03 : 0.018))
                 if bord == nil { Spacer(minLength: 0) }
             }
             .foregroundStyle(.white)
@@ -52,6 +52,7 @@ struct Bord: View {
             .frame(width: b, height: g.size.height)
             .overlay(RoundedRectangle(cornerRadius: r * 0.72, style: .continuous).strokeBorder(.white, lineWidth: b * 0.014).padding(b * 0.022))
             .background(Theme.groen, in: RoundedRectangle(cornerRadius: r, style: .continuous))
+            .compositingGroup()   // anders krijgen ook de letters de schaduw van het bord
         }
         .aspectRatio(1.6, contentMode: .fit)
         .accessibilityElement(children: .ignore)

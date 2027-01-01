@@ -40,8 +40,10 @@ struct MeldingenScherm: View {
                         }.padding(.vertical, 4)
                     }
                 }
+                if zoek.isEmpty { Section {
+                    Picker("Toon", selection: $alles) { Text("Mijn wegen").tag(false); Text("Heel Nederland").tag(true) }.pickerStyle(.segmented).listRowBackground(Color.clear).listRowInsets(.init(top: 4, leading: 0, bottom: 4, trailing: 0))
+                }.listSectionSpacing(10) }
                 Section {
-                    if zoek.isEmpty { Picker("Toon", selection: $alles) { Text("Mijn wegen").tag(false); Text("Heel Nederland").tag(true) }.pickerStyle(.segmented).listRowBackground(Color.clear).listRowInsets(.init(top: 4, leading: 0, bottom: 4, trailing: 0)) }
                     if let f = staat.meldingenFout { Label(f, systemImage: "wifi.slash").foregroundStyle(Theme.grijs) }
                     if staat.meldingen == nil, staat.meldingenFout == nil { HStack { ProgressView(); Text("Meldingen laden").foregroundStyle(Theme.grijs) } }
                     ForEach(lijst) { m in Button { staat.open = Palen.shared.zoek(m.bord) } label: { MeldingRij(m: m) } }

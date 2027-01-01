@@ -52,7 +52,7 @@ struct NuScherm: View {
                 }.frame(maxWidth: .infinity).accessibilityElement(children: .combine).padding(.bottom, 4)
                 HStack(spacing: 10) {
                     ShareLink(item: p.bord.link, message: Text("Ik ben op de \(p.bord.voluit), bij \(p.plaats).")) { Label("Deel mijn plek", systemImage: "square.and.arrow.up") }.buttonStyle(GroteKnop())
-                    Button { staat.hulp = true } label: { Label("Hulp", systemImage: "phone.fill") }.buttonStyle(GroteKnop(vlak: Theme.rood)).frame(maxWidth: 130)
+                    Button { staat.hulp = true } label: { Label("Hulp", systemImage: "phone.fill").padding(.horizontal, 10) }.buttonStyle(GroteKnop(vlak: Theme.rood)).fixedSize(horizontal: true, vertical: false)
                 }
                 VerkeerKaart(paal: p, verkeer: hier.verkeer, fout: hier.verkeerFout)
                 if let l = hier.verkeer?.straks(p.bord), !l.isEmpty {
@@ -80,7 +80,7 @@ struct NuScherm: View {
                     Button { staat.open = v.paal } label: { Kaartje { HStack(spacing: 14) { Bord(bord: v.paal.bord).frame(width: 110); VStack(alignment: .leading, spacing: 3) { Text("Dichtstbijzijnde paal").font(.headline); Text("Op \(afstand(v.meter)), \(v.paal.plaats)").font(.subheadline).foregroundStyle(Theme.grijs) }; Spacer(minLength: 0); Image(systemName: "chevron.right").foregroundStyle(Theme.grijs) } } }.buttonStyle(.plain)
                 }
             case .uit where !hier.gevraagd:
-                uitleg("Waar ben je?", "Geef toestemming voor je locatie. Die blijft op je iPhone: alle palen zitten in de app.")
+                uitleg("Waar ben je?", "Geef toestemming voor je locatie. Die blijft op je toestel: alle palen zitten in de app.")
                 Button("Gebruik mijn locatie") { hier.vraag(); hier.start("app") }.buttonStyle(GroteKnop())
             default: uitleg("Je plek zoeken", "Buiten of bij een raam gaat dit sneller."); ProgressView()
             }
