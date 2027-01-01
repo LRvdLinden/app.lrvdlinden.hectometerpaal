@@ -4,8 +4,10 @@ Vind elke hectometerpaal langs de A- en N-wegen: kaart, verkeersdrukte, matrixbo
 
 ## Online zetten
 In de repo `LRvdLinden/app.lrvdlinden.a-alerts.api`: Actions, **Hectometerpaal online zetten**, Run workflow. Daar staan de cPanel-secrets.
-De workflow pakt `web/` uit deze repo (branch `main`), zet het op hectometerpaal.lrvdlinden.app en schrijft de beheer-inlog en de
-Apple Kaarten-sleutel naar `hectometerpaal-prive/config.php`, naast de webmap. Nodig op de server: PHP 8.1 of nieuwer.
+De workflow pakt `web/` uit deze repo (branch `main`) en zet het op hectometerpaal.lrvdlinden.app. Nodig op de server: PHP 8.1 of nieuwer.
+
+De beheer-inlog en de Apple Kaarten-sleutel komen uit `LRvdLinden/app.lrvdlinden.secrets`: Actions, **Hectometerpaal config**. Alleen nodig na een
+wijziging van die secrets. Ze staan op de server in `hectometerpaal-prive/config.php`, naast de webmap.
 
 Met de hand kan ook: upload de inhoud van `web/`, met de verborgen `.htaccess`-bestanden. Zonder `config.php` werkt de site met de eigen kaart.
 
