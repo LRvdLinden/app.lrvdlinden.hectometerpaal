@@ -70,7 +70,7 @@ private fun android.content.Context.deel(p: Paal) = ga(Intent.createChooser(Inte
         BackHandler(s.tab != 0) { s.tab = 0 }
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f)) { when (s.tab) { 0 -> NuScherm(s, h, palen); 1 -> KaartScherm(s, h, palen, kaart); 2 -> MeldingenScherm(s, palen); else -> InstellingenScherm(s, palen) } }
-            NavigationBar(containerColor = K.vlak) { tabs.forEach { (n, i, t) -> NavigationBarItem(s.tab == t, { s.tab = t; tik.performHapticFeedback(HapticFeedbackType.TextHandleMove) }, { Icon(i, null) }, label = { Text(n, fontSize = 13.sp, maxLines = 1, softWrap = false, fontWeight = FontWeight.SemiBold) }) } }
+            NavigationBar(containerColor = K.vlak) { tabs.forEach { (n, i, t) -> NavigationBarItem(s.tab == t, { s.tab = t; tik.performHapticFeedback(HapticFeedbackType.TextHandleMove) }, { Icon(i, null) }, label = { Text(n, fontSize = (13 / maxOf(1f, androidx.compose.ui.platform.LocalDensity.current.fontScale / 1.1f)).sp, maxLines = 1, softWrap = false, fontWeight = FontWeight.SemiBold) }) } }
         }
         if (s.toonRegels) { BackHandler { s.toonRegels = false }; MijnWegen(s, h, palen) }
         s.open?.let { p -> BackHandler { s.open = null }; PaalScherm(s, h, palen, p) }

@@ -51,7 +51,7 @@ val K: Kleuren @Composable get() = LocalKleuren.current
 @Composable fun PaalvinderThema(weergave: String = "system", inhoud: @Composable () -> Unit) {
     val d = when (weergave) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }; val k = if (d) Donker else Licht
     val s = (if (d) darkColorScheme() else lightColorScheme()).copy(primary = k.accent, onPrimary = if (d) Inkt else Color.White, background = k.grond, onBackground = k.tekst, surface = k.vlak, onSurface = k.tekst, onSurfaceVariant = k.zacht, outline = k.lijn, surfaceVariant = k.lijn,
-        surfaceContainer = k.vlak, surfaceContainerLow = k.grond, surfaceContainerHigh = k.vlak, surfaceContainerHighest = k.lijn, secondaryContainer = k.tint, onSecondaryContainer = k.accent, primaryContainer = k.tint, onPrimaryContainer = k.accent)
+        surfaceTint = k.vlak, surfaceContainer = k.vlak, surfaceContainerLow = k.grond, surfaceContainerHigh = k.vlak, surfaceContainerHighest = k.lijn, secondaryContainer = k.tint, onSecondaryContainer = k.accent, primaryContainer = k.tint, onPrimaryContainer = k.accent)
     fun TextStyle.o() = copy(fontFamily = Overpass, letterSpacing = 0.sp)
     val t = Typography().run { Typography(displayLarge.o(), displayMedium.o(), displaySmall.o(), headlineLarge.o(), headlineMedium.o(), headlineSmall.o(), titleLarge.o(), titleMedium.o(), titleSmall.o(), bodyLarge.o(), bodyMedium.o(), bodySmall.o(), labelLarge.o(), labelMedium.o(), labelSmall.o()) }
     CompositionLocalProvider(LocalKleuren provides k) { MaterialTheme(s, typography = t) { CompositionLocalProvider(LocalTextStyle provides TextStyle(fontFamily = Overpass, fontSize = 17.sp, lineHeight = 23.sp, color = k.tekst), LocalContentColor provides k.tekst, content = inhoud) } }
@@ -73,10 +73,12 @@ val K: Kleuren @Composable get() = LocalKleuren.current
 /** Het hectometerbord, zoals het langs de weg staat. Schaalt met de breedte. */
 @Composable fun Bord(b: BordTekst?, m: Modifier = Modifier, getal: String? = null) = BoxWithConstraints(m.aspectRatio(1.72f).clearAndSetSemantics { contentDescription = b?.voluit ?: "Nog geen paal" }) {
     val w = maxWidth; val t = getal ?: b?.km ?: "–"; val r = RoundedCornerShape(w * .075f)
+    val meet = rememberTextMeasurer()
     Column(Modifier.fillMaxSize().clip(r).background(Groen).padding(w * .022f).border(w * .014f, Color.White, RoundedCornerShape(w * .054f)).padding(start = w * .045f, end = w * .045f, top = w * .035f)) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(w * .04f), Alignment.CenterVertically) { Schild(b?.weg ?: "A1", w * .115f); if (!b?.kant.isNullOrEmpty()) Vast(b!!.kant, w * .135f, Color.White, Modifier.padding(top = w * .03f)); Spacer(Modifier.weight(1f)); if (!b?.letter.isNullOrEmpty()) Vast(b!!.letter, w * .135f, Color.White, Modifier.padding(top = w * .03f)) }
-        Box(Modifier.fillMaxSize(), Alignment.Center) { Vast(t, w * (if (t.length > 4) .3f else .36f), Color.White, Modifier.offset(y = w * .035f), -.025f) }
     }
+    Canvas(Modifier.fillMaxSize()) { val x = meet.measure(t, TextStyle(fontFamily = Overpass, fontWeight = FontWeight.Black, fontSize = (size.width * (if (t.length > 4) .3f else .35f)).toSp(), letterSpacing = (-size.width * .008f).toSp(), color = Color.White, fontFeatureSettings = "tnum"), softWrap = false, maxLines = 1)
+        drawText(x, topLeft = Offset((size.width - x.size.width) / 2, size.height * (if (b == null) .96f else .855f) - x.firstBaseline)) }
 }
 @Composable fun SnelheidBord(v: Int, maat: Dp = 50.dp) = Box(Modifier.size(maat).clip(CircleShape).background(Color.White).border(maat * .12f, Rood, CircleShape).clearAndSetSemantics { contentDescription = "Maximaal $v kilometer per uur" }, Alignment.Center) { Vast("$v", maat * (if (v > 99) .36f else .44f), Inkt, Modifier.offset(y = maat * .05f)) }
 /** Eén rijstrook van een matrixbord. */
@@ -100,7 +102,7 @@ fun icoon(soort: String) = when (soort) { "ongeval" -> Icons.Filled.Warning; "fi
 @Composable fun MeldingRij(m: Melding, afstand: Int? = null, metWeg: Boolean = true, mod: Modifier = Modifier) = Row(mod.fillMaxWidth().semantics(mergeDescendants = true) { }, Arrangement.spacedBy(12.dp)) {
     if (metWeg) Box(Modifier.width(58.dp)) { Schild(m.weg, 17.dp) } else Icon(icoon(m.soort), null, Modifier.size(26.dp), m.kleur)
     Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Text(m.titel, Modifier.weight(1f, false), fontWeight = FontWeight.Bold); if (metWeg) Icon(icoon(m.soort), null, Modifier.size(18.dp), m.kleur); if (afstand != null) { Spacer(Modifier.weight(1f)); Text(if (afstand == 0) "Hier" else "${BordTekst.km(afstand)} km", fontWeight = FontWeight.SemiBold, fontSize = 15.sp) } }
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Text(m.titel, Modifier.weight(1f, metWeg), fontWeight = FontWeight.Bold); if (metWeg) Icon(icoon(m.soort), null, Modifier.size(18.dp), m.kleur); if (afstand != null) { Text(if (afstand == 0) "Hier" else "${BordTekst.km(afstand)} km", fontWeight = FontWeight.SemiBold, fontSize = 15.sp) } }
         Klein(listOf(m.plek, m.ri).filter { it.isNotEmpty() }.joinToString(". ") + "."); if (m.tekst.isNotEmpty()) Klein(m.tekst); m.tijd?.let { Klein(it) } }
 }
 @Composable fun InfoRij(n: String, w: String) = Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { }, Arrangement.spacedBy(16.dp)) { Text(n, Modifier.weight(.8f), K.zacht); Text(w, Modifier.weight(1f), textAlign = TextAlign.End) }
