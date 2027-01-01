@@ -42,8 +42,9 @@ struct Welkom: View {
         }
     }
     private func blad(_ t: LocalizedStringKey, _ o: LocalizedStringKey, @ViewBuilder beeld: () -> some View) -> some View {
-        GeometryReader { g in ScrollView { VStack(spacing: 22) {
-            Spacer(minLength: 10); beeld().frame(maxWidth: .infinity); Spacer(minLength: 4)
+        let plaat = beeld()
+        return GeometryReader { g in ScrollView { VStack(spacing: 22) {
+            Spacer(minLength: 10); plaat.frame(maxWidth: .infinity); Spacer(minLength: 4)
             VStack(spacing: 10) { Text(t).font(.bord(32, .largeTitle)).accessibilityAddTraits(.isHeader); Text(o).font(.body).foregroundStyle(Theme.grijs) }.multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 10)
         }.padding(.horizontal, 24).frame(maxWidth: 560).frame(maxWidth: .infinity, minHeight: g.size.height) }.scrollBounceBehavior(.basedOnSize) }
