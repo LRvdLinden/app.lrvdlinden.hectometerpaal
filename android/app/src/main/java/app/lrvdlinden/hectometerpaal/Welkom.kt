@@ -48,7 +48,7 @@ import kotlinx.coroutines.launch
 
 /** Vijf schermen uitleg, met de weg eronder. Zelfde opzet als op de iPhone. */
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
-@Composable fun Welkom(s: Staat, h: Hier, palen: Palen, begin: Int = 0) { val p = rememberPagerState(begin) { 5 }; val scope = rememberCoroutineScope(); var wegen by remember { mutableStateOf(setOf<String>()) }
+@Composable fun Welkom(s: Staat, h: Hier, palen: Palen, begin: Int = 0, vooraf: Set<String> = emptySet()) { val p = rememberPagerState(begin) { 5 }; val scope = rememberCoroutineScope(); var wegen by remember { mutableStateOf(vooraf) }
     fun naar(n: Int) { scope.launch { p.animateScrollToPage(n) } }
     val push = rememberPushVraag(s) { naar(4) }; val plek = rememberLocatieVraag(s, h) { s.klaarMetWelkom(true) }
     /** De gekozen wegen blijven staan, ook als je nu geen meldingen wilt. */
