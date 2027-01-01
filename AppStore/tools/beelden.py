@@ -62,7 +62,7 @@ with sync_playwright() as p:
     for n, (o, (vl, tk, ac), kop, sub) in enumerate(H, 1):
         f = BRON / "watch-ultra" / f"{o}-light.png"
         if not f.exists(): mist.append(("ontbreekt", str(f))); continue
-        maak(f'<style>body{{background:{vl};color:{tk}}}em{{color:{ac}}}h1 em{{display:block}}</style><div style="position:absolute;z-index:2;left:12px;right:12px;top:20px;text-align:center"><h1 style="font-size:37px">{kop}</h1><p style="font-size:17px;margin-top:5px">{sub}</p></div>' + horloge(f), 422, 514, UIT / "screenshots" / LOC / "watch-ultra" / f"{n:02d}_{o}_422x514.png", 4)
+        maak(f'<style>body{{background:{vl};color:{tk}}}em{{color:{ac}}}h1 em{{display:block}}</style><div style="position:absolute;z-index:2;left:12px;right:12px;top:20px;text-align:center"><h1 style="font-size:37px">{kop}</h1><p style="font-size:17px;margin-top:5px">{sub}</p></div>' + horloge(f), 422, 514, UIT / "screenshots" / LOC / "watch-ultra-3" / f"{n:02d}_{o}_422x514.png", 4)
     I = BRON / "iphone-6.3"
     if (I / "nu-light.png").exists():
         for naam, w, h in (("header", 5244, 2950), ("header", 3840, 1646), ("search", 5244, 2950), ("search", 3840, 2560), ("search", 1920, 1280)):

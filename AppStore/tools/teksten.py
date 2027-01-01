@@ -14,7 +14,7 @@ import pathlib
 M = pathlib.Path(__file__).resolve().parents[1] / 'metadata'; S = 'https://hectometerpaal.lrvdlinden.app'
 URL = dict(support_url='https://lrvdlinden.app/contact', marketing_url=S, privacy_url=S + '/privacy')
 X = {'nl-NL': dict(
-name='Paalvinder: hectometerpalen', subtitle='Weet altijd waar je staat',
+name='Paalvinder: hectometerpaal', subtitle='Weet altijd waar je staat',
 promotional_text='Pech langs de weg? Zie meteen bij welke hectometerpaal je bent en lees dat voor aan 112. Ook zonder bereik. Gratis, zonder reclame en zonder account.',
 keywords='snelweg,pech,file,verkeer,locatie,112,a1,n-weg,kilometer,wegnummer,bord,ongeval,route,gps',
 description='''Paalvinder laat zien bij welke hectometerpaal je bent: de weg, de rijbaan en het getal op het groene bordje. Zo vertel je bij pech of een ongeval precies waar je staat.
@@ -53,7 +53,7 @@ GOED OM TE WETEN
 • Paalvinder is geen app van de overheid. De palen en snelheden zijn open data van Rijkswaterstaat, het verkeer is open data van NDW''',
 release_notes='Dit is de eerste versie van Paalvinder.'),
 'en-US': dict(
-name='Paalvinder: hectometerpalen', subtitle='Dutch roadside marker finder',
+name='Paalvinder: hectometerpaal', subtitle='Dutch roadside marker finder',
 promotional_text='Broken down in the Netherlands? See which roadside marker you are at and read it out to 112. Works offline. Free, no ads, no account.',
 keywords='highway,breakdown,traffic,netherlands,location,emergency,112,kilometre,motorway,accident,road,sign',
 description='''Paalvinder shows which Dutch hectometre marker you are at: the road, the carriageway and the number on the green sign. If you break down or have an accident, you can tell exactly where you are. The app itself is in Dutch.
