@@ -25,7 +25,7 @@ S = [("nu-light", "nu", GROEN, "Weet altijd <em>waar je staat</em>", "Ook zonder
      ("kaart-light", "kaart", GROEN, "Zoek <em>elke paal</em>", "Op weg, getal of plaats"),
      ("paal-light", "paal", MINT, "Alles over <em>één paal</em>", "Snelheid, drukte en borden erboven"),
      ("nu+donker-dark", "donker", INKT, "Ook fijn <em>in het donker</em>", "Licht, donker of automatisch")]
-H = [("nu", GROEN, "Je paal op <em>je pols</em>", "Werkt met je Watch"), ("straks", GEEL, "Wat er <em>verderop is</em>", "Met de afstand erbij"), ("hulp", ROOD, "Pech? <em>Lees voor</em>", "Weg, rijbaan en paal")]
+H = [("nu", GROEN, "Je paal op <em>je pols</em>", "Je iPhone blijft in je zak"), ("straks", GEEL, "Wat er <em>verderop is</em>", "Met de afstand erbij"), ("hulp", ROOD, "Pech? <em>Lees voor</em>", "Weg, rijbaan en paal")]
 LOGO = (W / "web/assets/icoon.svg").read_text()
 CSS = "".join(f"@font-face{{font-family:O;src:url({F}/overpass-{w}.woff2);font-weight:{w}}}" for w in (600, 900)) + '''
 *{box-sizing:border-box}body{margin:0;overflow:hidden;position:relative;font-family:O}h1{font:900 1em/1.04 O;letter-spacing:-.015em;margin:0;text-wrap:balance}h1 em{font-style:normal}p{margin:.35em 0 0;font-weight:600}
@@ -57,7 +57,7 @@ with sync_playwright() as p:
             f = BRON / map_ / f"{s}.png"
             if not f.exists(): mist.append(("ontbreekt", str(f))); continue
             maat = w * (.072 if ip else .1)
-            maak(f'<style>body{{background:{vl};color:{tk}}}em{{color:{ac}}}</style><div style="position:absolute;left:{w*.055}px;right:{w*.055}px;top:{h*.05}px;text-align:center"><h1 style="font-size:{maat}px">{kop}</h1><p style="font-size:{maat*.43}px">{sub}</p></div>'
+            maak(f'<style>body{{background:{vl};color:{tk}}}em{{color:{ac};display:block}}</style><div style="position:absolute;left:{w*.055}px;right:{w*.055}px;top:{h*.05}px;text-align:center"><h1 style="font-size:{maat}px">{kop}</h1><p style="font-size:{maat*.43}px">{sub}</p></div>'
                  + toestel(f, w * (.70 if ip else .77), ip)(f"left:50%;transform:translateX(-50%);top:{h*(.225 if ip else .222)}px"), w, h, UIT / "screenshots" / LOC / map_ / f"{n:02d}_{naam}_{w}x{h}.png")
     for n, (o, (vl, tk, ac), kop, sub) in enumerate(H, 1):
         f = BRON / "watch-ultra" / f"{o}-light.png"
