@@ -75,7 +75,6 @@ try {
 function hpApi(string $methode, string $pad): never {
     if (str_starts_with($pad, '/beheer/api/')) {
         $route = $methode . ' ' . substr($pad, 11);
-        if ($route === 'POST /setup') hpAntwoord(hpSetup(json_decode((string)file_get_contents('php://input'), true) ?: []));
         if ($route === 'POST /data') hpAntwoord(hpData((string)file_get_contents('php://input')));
         hpBeheer($route);
     }

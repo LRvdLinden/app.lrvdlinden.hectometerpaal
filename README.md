@@ -3,21 +3,18 @@
 Vind elke hectometerpaal langs de A- en N-wegen: kaart, verkeersdrukte, matrixborden, maximumsnelheid en "Waar ben ik?".
 
 ## Online zetten
-1. Upload de **inhoud** van `web/` naar de webmap van hectometerpaal.lrvdlinden.app. Neem de verborgen `.htaccess`-bestanden mee.
-   Nodig: PHP 8.1 of nieuwer met curl, openssl, zlib, pdo_sqlite, zip, mbstring en gd. Er is geen database of cronjob nodig.
-2. Zet deze map in de repo `LRvdLinden/app.lrvdlinden.hectometerpaal`, branch `main`.
-3. Zet `voor-secrets-repo/hectometerpaal-beheer.yml` in `LRvdLinden/app.lrvdlinden.secrets` onder `.github/workflows/`.
-   Geef `FINE_GRAINED_PERSONAL_ACCESS_TOKEN` toegang tot de nieuwe repo (Secrets en Actions: Read and write).
-4. Start daar **Hectometerpaal beheer**. Die zet de secrets klaar en start **Beheer-config**. Daarna werken Apple Kaarten en `/beheer`.
+In de repo `LRvdLinden/app.lrvdlinden.a-alerts.api`: Actions, **Hectometerpaal online zetten**, Run workflow. Daar staan de cPanel-secrets.
+De workflow pakt `web/` uit deze repo (branch `main`), zet het op hectometerpaal.lrvdlinden.app en schrijft de beheer-inlog en de
+Apple Kaarten-sleutel naar `hectometerpaal-prive/config.php`, naast de webmap. Nodig op de server: PHP 8.1 of nieuwer.
 
-Tot stap 4 werkt de site al, met de eigen kaart in plaats van Apple Kaarten.
+Met de hand kan ook: upload de inhoud van `web/`, met de verborgen `.htaccess`-bestanden. Zonder `config.php` werkt de site met de eigen kaart.
 
 ## Hoe het werkt
 | Onderdeel | Waar | Bron |
 | --- | --- | --- |
 | Palen, wegen, maximumsnelheid | `web/data/` (gemaakt door `tools/bouw-data.py`) | Rijkswaterstaat: NWB en Maximumsnelheden |
 | Drukte, matrixborden, meldingen, bruggen | `web/_lib/verkeer.php` | NDW open data, hooguit elke minuut en alleen bij bezoek |
-| Apple Kaarten-token, instellen, beheer | `web/_lib/sleutels.php` | secrets via GitHub OIDC |
+| Apple Kaarten-token, instellen, beheer | `web/_lib/sleutels.php` | `hectometerpaal-prive/config.php` |
 | Pagina's | `web/_lib/pagina.php`, `web/assets/` | |
 | Deelafbeelding per paal | `web/_lib/og.php` | |
 

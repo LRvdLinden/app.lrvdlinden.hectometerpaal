@@ -12,12 +12,11 @@
  * Request permission: https://pixelforges.nl (contact form) or hallo@pixelforges.nl
  */
 declare(strict_types=1);
-// Apple Kaarten-token, instellen via GitHub (zonder FTP) en de inlog van het beheer.
+// Apple Kaarten-token, palendata via GitHub en de inlog van het beheer.
 
 const HP_OIDC = 'https://token.actions.githubusercontent.com';
 const HP_AUDIENCE = HP_SITE . '/beheer';
 const HP_REPO = 'LRvdLinden/app.lrvdlinden.hectometerpaal';
-const HP_SLEUTELS = ['BEHEER_USER', 'BEHEER_PASSWORD', 'TEAM_ID', 'MAPKITJS_KEY_ID', 'MAPKITJS_P8_CERT'];
 
 function hpB64(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); }
 function hpB64Uit(string $s): string { return (string)base64_decode(strtr($s, '-_', '+/') . str_repeat('=', (4 - strlen($s) % 4) % 4), true); }
@@ -52,7 +51,7 @@ function hpAppleToken(): array {
         ['iss' => hpInstelling('TEAM_ID'), 'iat' => $nu - 30, 'exp' => $nu + 1800, 'origin' => HP_SITE], hpInstelling('MAPKITJS_P8_CERT'))];
 }
 
-// ---------------------------------------------------------------- instellen via GitHub
+// ---------------------------------------------------------------- nieuwe palendata via GitHub
 
 function hpJwkPem(string $n, string $e): string {
     $len = static function (int $l): string { if ($l < 128) return chr($l); $b = ltrim(pack('N', $l), "\0"); return chr(0x80 | strlen($b)) . $b; };
@@ -74,17 +73,6 @@ function hpGithub(string $workflow): void {
     $nu = time();
     if (($c['iss'] ?? '') !== HP_OIDC || !in_array(HP_AUDIENCE, (array)($c['aud'] ?? []), true) || ($c['exp'] ?? 0) < $nu - 30 || ($c['nbf'] ?? $nu) > $nu + 60) throw new HpFout(403, 'Token verlopen of niet voor deze site');
     if (($c['repository'] ?? '') !== HP_REPO || ($c['ref'] ?? '') !== 'refs/heads/main' || !str_starts_with((string)($c['workflow_ref'] ?? ''), HP_REPO . "/.github/workflows/$workflow@")) throw new HpFout(403, "Alleen $workflow op main mag dit");
-}
-function hpSetup(array $in): array {
-    hpGithub('beheer-config.yml');
-    $c = [];
-    foreach (HP_SLEUTELS as $k) if (is_string($in[$k] ?? null) && trim($in[$k]) !== '') $c[$k] = trim($in[$k]);
-    if (($c['BEHEER_USER'] ?? '') === '' || strlen($c['BEHEER_PASSWORD'] ?? '') < 6) throw new HpFout(400, 'BEHEER_USER of BEHEER_PASSWORD ontbreekt');
-    $d = hpPrive();
-    if (!hpSchrijf("$d/config.php", "<?php\n// Gemaakt door de workflow Beheer-config. Nooit in de repo of een ZIP.\nreturn " . var_export($c, true) . ";\n")) throw new HpFout(500, 'Kan config.php niet schrijven');
-    @chmod("$d/config.php", 0600);
-    if (function_exists('opcache_invalidate')) @opcache_invalidate("$d/config.php", true);
-    return ['ok' => true, 'sleutels' => array_keys($c)];
 }
 /** Nieuwe palendata (ZIP-delen) van de workflow Palen bijwerken. Alleen bekende bestandsnamen met geldige JSON. */
 function hpData(string $zip): array {
@@ -121,7 +109,7 @@ function hpBeheer(string $route): never {
         $q = $db->prepare('SELECT COUNT(*) FROM poging WHERE ip = ?'); $q->execute([$ip]);
         if ((int)$q->fetchColumn() >= 8) throw new HpFout(429, 'Te vaak geprobeerd. Wacht een kwartier.');
         $u = hpInstelling('BEHEER_USER'); $p = hpInstelling('BEHEER_PASSWORD');
-        if ($u === '' || $p === '') throw new HpFout(503, 'Het beheer is nog niet ingesteld. Start de workflow Beheer-config.');
+        if ($u === '' || $p === '') throw new HpFout(503, 'Het beheer is nog niet ingesteld.');
         if (!(hash_equals($u, (string)($in['user'] ?? '')) & (int)hash_equals($p, (string)($in['password'] ?? '')))) {
             $db->prepare('INSERT INTO poging VALUES (?,?)')->execute([$ip, time()]);
             throw new HpFout(401, 'Gebruikersnaam of wachtwoord klopt niet.');
