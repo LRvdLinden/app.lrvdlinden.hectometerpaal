@@ -1,0 +1,25 @@
+# Maakt beelden van alle Android-schermen met voorbeeldgegevens en zet ze op de branch "schermen-android". Publiceert niets.
+name: Schermen Android
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  beelden:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Beelden maken
+        working-directory: android
+        run: |
+          mkdir -p "$RUNNER_TEMP/uit"; chmod +x gradlew
+          for poging in 1 2 3; do PV_BEELD="$RUNNER_TEMP/uit" ./gradlew --no-daemon testDebugUnitTest --info > "$RUNNER_TEMP/t.log" 2>&1 && break; sleep 40; done
+          grep -E "rijden:|FAILED" "$RUNNER_TEMP/t.log" | tee "$RUNNER_TEMP/uit/verslag.txt"; ls "$RUNNER_TEMP/uit" | grep -q png
+      - name: Op branch zetten
+        run: |
+          cd "$RUNNER_TEMP/uit"; git init -q -b s; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -qm "Android-schermen met voorbeeldgegevens"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" s:refs/heads/schermen-android
