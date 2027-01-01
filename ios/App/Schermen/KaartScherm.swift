@@ -22,6 +22,7 @@ struct KaartScherm: View {
     @State private var treffers: [Palen.Treffer] = []
     @State private var gebied: MKCoordinateRegion?
     @State private var eerste = true
+    @State private var vlak = CGSize(width: 393, height: 852)
     @State private var satelliet = false
     @FocusState private var typt: Bool
 
@@ -43,6 +44,7 @@ struct KaartScherm: View {
         }
         .mapStyle(satelliet ? .hybrid(elevation: .flat, showsTraffic: true) : .standard(elevation: .flat, pointsOfInterest: .excludingAll, showsTraffic: true))
         .mapControls { MapCompass(); MapScaleView() }
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { vlak = $0 }
         .onMapCameraChange(frequency: .onEnd) { c in gebied = c.region; vers(c.region) }
         .safeAreaInset(edge: .top, spacing: 0) { zoekbalk }
         .overlay(alignment: .bottomTrailing) {
@@ -60,7 +62,20 @@ struct KaartScherm: View {
     private func knop(_ t: LocalizedStringKey, _ i: String, _ f: @escaping () -> Void) -> some View { Button(action: f) { Image(systemName: i).font(.title3).frame(width: 48, height: 48).contentShape(Circle()).glas(Circle(), tikbaar: true) }.accessibilityLabel(t) }
     private func vers(_ r: MKCoordinateRegion) {
         guard r.span.latitudeDelta < 0.5 else { palen = []; return }
-        palen = Palen.shared.inVak(r.center.latitude - r.span.latitudeDelta / 2, r.center.longitude - r.span.longitudeDelta / 2, r.center.latitude + r.span.latitudeDelta / 2, r.center.longitude + r.span.longitudeDelta / 2, max: 60)
+        let alle = Palen.shared.inVak(r.center.latitude - r.span.latitudeDelta / 2, r.center.longitude - r.span.longitudeDelta / 2, r.center.latitude + r.span.latitudeDelta / 2, r.center.longitude + r.span.longitudeDelta / 2, max: 500)
+        palen = dun(alle, r)
+    }
+    /// Bordjes mogen elkaar niet raken. Jouw paal gaat voor, dan hele kilometers, dan de hoofdbaan. Zoom je in, dan komen de andere erbij.
+    private func dun(_ l: [Paal], _ r: MKCoordinateRegion) -> [Paal] {
+        func rang(_ p: Paal) -> Int { p.id == hier.paal?.id ? 0 : (p.bord.letter.isEmpty ? 0 : 4) + (p.bord.hm % 10 == 0 ? 1 : p.bord.hm % 5 == 0 ? 2 : 3) }
+        var vak: [SIMD2<Int>: [CGPoint]] = [:], uit: [Paal] = []
+        for p in l.sorted(by: { (rang($0), $0.id) < (rang($1), $1.id) }) {
+            let x = (p.plek.longitude - r.center.longitude) / r.span.longitudeDelta * vlak.width, y = (r.center.latitude - p.plek.latitude) / r.span.latitudeDelta * vlak.height
+            let c = SIMD2(Int((x / 58).rounded(.down)), Int((y / 28).rounded(.down)))
+            let raakt = (-1...1).contains { i in (-1...1).contains { j in (vak[SIMD2(c.x + i, c.y + j)] ?? []).contains { abs($0.x - x) < 58 && abs($0.y - y) < 28 } } }
+            if !raakt { vak[c, default: []].append(CGPoint(x: x, y: y)); uit.append(p); if uit.count == 60 { break } }
+        }
+        return uit
     }
     private func ga(_ c: CLLocationCoordinate2D, _ s: Double) { withAnimation { stand = .region(.init(center: c, span: .init(latitudeDelta: s, longitudeDelta: s))) } }
 
@@ -68,7 +83,7 @@ struct KaartScherm: View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass").foregroundStyle(Theme.grijs)
-                TextField("A1 86,5 of Apeldoorn", text: $vraag).focused($typt).submitLabel(.search).autocorrectionDisabled().textInputAutocapitalization(.characters)
+                TextField("A1 86,5 of Apeldoorn", text: $vraag, prompt: Text("A1 86,5 of Apeldoorn").foregroundStyle(Theme.grijs)).focused($typt).submitLabel(.search).autocorrectionDisabled().textInputAutocapitalization(.characters)
                     .onSubmit { if let t = treffers.first { kies(t) } }
                 if !vraag.isEmpty { Button { vraag = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.grijs) }.accessibilityLabel("Wis") }
             }.padding(.horizontal, 14).frame(minHeight: 52)

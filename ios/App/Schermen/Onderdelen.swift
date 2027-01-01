@@ -94,7 +94,7 @@ struct MeldingRij: View {
     var metWeg = true
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            if metWeg { Schild(weg: m.weg, maat: 17).frame(minWidth: 52, alignment: .leading) } else { Image(systemName: m.icoon).font(.title3).foregroundStyle(m.kleur).frame(width: 30) }
+            if metWeg { Schild(weg: m.weg, maat: 17).frame(minWidth: 52, alignment: .leading) } else { Image(systemName: m.icoon).font(.title3).foregroundStyle(m.kleur).frame(minWidth: 30) }
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(m.titel).font(.headline)

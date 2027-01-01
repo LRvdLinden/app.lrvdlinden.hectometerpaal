@@ -34,7 +34,8 @@ import Foundation
         Hier.shared.voorbeeld(bord, verkeer); s.voorbeeld(meldingen)
         s.regels = [Regel(weg: "A1"), Regel(weg: "A50"), Regel(traject: true, weg: "A1", zijde: 1, van: 780, tot: 865)]
         if !s.isBewaard(BordTekst(weg: "N345", zijde: 0, hm: 123, letter: "")) { s.wissel(BordTekst(weg: "N345", zijde: 0, hm: 123, letter: "")) }
-        switch n { case "kaart": s.tab = .kaart; case "meldingen": s.tab = .meldingen; case "regels": s.tab = .meldingen; Push.shared.voorbeeld(); s.toonRegels = true; case "instellingen": s.tab = .instellingen
+        if !n.hasPrefix("welkom") { Push.shared.voorbeeld() }
+        switch n { case "kaart": s.tab = .kaart; case "meldingen": s.tab = .meldingen; case "regels": s.tab = .meldingen; s.toonRegels = true; case "instellingen": s.tab = .instellingen
         case "los": Hier.shared.voorbeeldLos(); case "paal": s.open = Palen.shared.zoek(bord); case "hulp": s.hulp = true; default: break }
     }
 }
