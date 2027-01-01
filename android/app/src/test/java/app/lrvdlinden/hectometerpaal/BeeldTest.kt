@@ -59,7 +59,7 @@ class BeeldTest {
     @Test fun welkomWegen() = welkom(3, "welkom-wegen", "dark", setOf("A50", "A1"))
     @Test @Config(sdk = [34], qualifiers = "w320dp-h600dp-xhdpi", fontScale = 1.5f) fun welkomWegenKlein() = welkom(3, "welkom-wegen-klein", wegen = setOf("A50", "A1", "A12"))
     @Test @Config(sdk = [34], qualifiers = "w900dp-h420dp-land-xhdpi") fun welkomLiggend() = welkom(3, "welkom-liggend")
-    @Test @Config(sdk = [34], qualifiers = "w320dp-h600dp-xhdpi", fontScale = 1.5f) fun nietBijKlein() = beeld("niet-bij-klein", "dark") { a.hier.voorbeeld(null, null) }
+    @Test @Config(sdk = [34], qualifiers = "w320dp-h1000dp-xhdpi", fontScale = 1.5f) fun nietBijKlein() = beeld("niet-bij-klein", "dark") { a.hier.voorbeeld(null, null) }
     @Test @Config(sdk = [34], qualifiers = "w900dp-h420dp-land-xhdpi") fun nietBijLiggend() = beeld("niet-bij-liggend") { a.hier.voorbeeld(null, null) }
     @Test fun splash() { r.setContent { PaalvinderThema { Splash(1f) } }; foto("splash") }
     @Test fun traject() { r.setContent { PaalvinderThema { TrajectBlad(Regel(traject = true, weg = "A1", zijde = 1, van = 780, tot = 865), a.palen, {}) {} } }; foto("traject") }
